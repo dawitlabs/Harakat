@@ -202,6 +202,7 @@ import Testing
         let planner = SetPlanner(catalog: engine.catalog)
         var review = ReviewBook()
         #expect(planner.items(for: .shortVowels, review: review, isFirstSet: true, today: today) == Catalog.firstSet)
+        #expect(planner.suggestedTopic(review: review) == .shortVowels)
         review.recordFirstTry(itemID: "short.l.u", correct: false, on: today)
         let tomorrow = today.adding(days: 1)
         let next = planner.items(for: .shortVowels, review: review, isFirstSet: false, today: tomorrow)

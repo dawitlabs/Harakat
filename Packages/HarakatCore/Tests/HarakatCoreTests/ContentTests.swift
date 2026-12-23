@@ -77,6 +77,14 @@ import Testing
         #expect(index.search("darrasa", within: ["short.s.a"]).isEmpty)
     }
 
+    @Test func plainLettersFindDottedOnesAndMarkTheMatch() throws {
+        let index = SearchIndex(catalog: catalog)
+        #expect(index.search("salam").contains { $0.item.arabic == "السَّلَامُ" })
+        let match = try #require(SearchIndex.highlight("salam", in: "as-salāmu"))
+        #expect("as-salāmu"[match] == "salām")
+        #expect(SearchIndex.highlight("kitab", in: "as-salāmu") == nil)
+    }
+
     @Test func importedTextKeepsUnknownWordsApart() {
         let words = TextImport.words(in: "Hello دَرَّسَ، بيت دَرَّسَ 12", catalog: catalog)
         #expect(words.map(\.isKnown) == [true, false])
