@@ -66,9 +66,9 @@ public struct SessionEngine: Sendable {
         ))
     }
 
-    /// Building a reading question names its sound, so the choices stay closed until it is answered.
+    /// Building or writing a reading question names its sound, so the choices stay closed until it is answered.
     public func isBuildOnly(_ session: PracticeSession) -> Bool {
-        guard session.draft.mode == .building, let step = session.currentStep else { return false }
+        guard session.draft.mode.makesMarks, let step = session.currentStep else { return false }
         return catalog[step.itemID]?.kind == .read
     }
 

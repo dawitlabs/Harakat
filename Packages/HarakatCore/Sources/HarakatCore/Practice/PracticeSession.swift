@@ -41,7 +41,12 @@ public struct Entry: Codable, Equatable, Identifiable, Sendable {
 }
 
 public struct Draft: Codable, Equatable, Sendable {
-    public enum Mode: String, Codable, Sendable { case choices, typing, building }
+    public enum Mode: String, Codable, Sendable {
+        case choices, typing, building, writing
+
+        /// Building and writing both make the answer out of marks, and share one draft.
+        public var makesMarks: Bool { self == .building || self == .writing }
+    }
 
     public var mode: Mode
     public var typed: String

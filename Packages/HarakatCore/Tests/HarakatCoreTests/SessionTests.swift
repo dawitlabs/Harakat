@@ -77,9 +77,10 @@ import Testing
         #expect(session == before)
     }
 
-    @Test func buildingAReadingQuestionClosesTheChoices() {
+    @Test(arguments: [Draft.Mode.building, .writing])
+    func makingAReadingQuestionClosesTheChoices(mode: Draft.Mode) {
         var session = firstSet()
-        session.draft.mode = .building
+        session.draft.mode = mode
         #expect(engine.isBuildOnly(session))
         #expect(answer("sa", in: &session) == .ignored)
         #expect(engine.submit(.typed("sa"), id: UUID(), to: &session, at: now) == .ignored)
