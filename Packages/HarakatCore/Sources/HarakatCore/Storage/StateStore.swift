@@ -14,6 +14,7 @@ public struct StateLoad: Equatable, Sendable {
 
 public enum StateStoreProblem: Error, Equatable, Sendable {
     case madeByNewerVersion(Int)
+    case saveBeforeLoad
 }
 
 public actor FileStateStore: StateStore {
@@ -22,6 +23,7 @@ public actor FileStateStore: StateStore {
     private let file: URL
     private let backup: URL
     private let write: @Sendable (Data, URL) throws -> Void
+    private var hasLoaded = false
 
     public init(
         directory: URL,
@@ -33,6 +35,13 @@ public actor FileStateStore: StateStore {
     }
 
     public func load() throws -> StateLoad {
+        hasLoaded = false
+        let loaded = try read()
+        hasLoaded = true
+        return loaded
+    }
+
+    private func read() throws -> StateLoad {
         let manager = FileManager.default
         try manager.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         let hasFile = manager.fileExists(atPath: file.path)
@@ -47,6 +56,7 @@ public actor FileStateStore: StateStore {
     }
 
     public func save(_ state: AppState) throws {
+        guard hasLoaded else { throw StateStoreProblem.saveBeforeLoad }
         let data = try Self.encode(state)
         let manager = FileManager.default
         if manager.fileExists(atPath: file.path) {
@@ -68,7 +78,7 @@ public actor FileStateStore: StateStore {
     }
 
     private func decode(_ url: URL) throws -> AppState? {
-        guard let data = try? Data(contentsOf: url) else { return nil }
+        let data = try Data(contentsOf: url)
         let decoder = JSONDecoder()
         if let header = try? decoder.decode(Header.self, from: data), header.version > AppState.currentVersion {
             throw StateStoreProblem.madeByNewerVersion(header.version)

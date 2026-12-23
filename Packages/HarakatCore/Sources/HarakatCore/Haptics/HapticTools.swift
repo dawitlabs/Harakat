@@ -14,7 +14,7 @@ public struct TouchSample: Codable, Equatable, Sendable {
 
 public enum GestureCapture {
     static let tolerance = 0.02
-    static let tapThreshold = 0.12
+    public static let tapThreshold = 0.12
 
     public static func pattern(from samples: [TouchSample]) -> HapticPattern? {
         guard let first = samples.first, let last = samples.last else { return nil }

@@ -89,6 +89,9 @@ public struct PracticeSession: Codable, Equatable, Identifiable, Sendable {
     public var scoredSteps: [Step] { steps.filter { $0.kind == .scored } }
     public var isComplete: Bool { phase == .complete }
     public var hasAnswers: Bool { !submissionIDs.isEmpty }
+    public var isUntouched: Bool {
+        !hasAnswers && currentIndex == 0 && draft.typed.isEmpty && !draft.editor.canUndo
+    }
 
     public var progressLabel: String {
         let total = scoredSteps.count

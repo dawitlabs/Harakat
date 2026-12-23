@@ -42,6 +42,7 @@ import Testing
         let newer = Data(#"{"version": 99}"#.utf8)
         try newer.write(to: file)
         await #expect(throws: StateStoreProblem.madeByNewerVersion(99)) { try await store.load() }
+        await #expect(throws: StateStoreProblem.saveBeforeLoad) { try await store.save(AppState()) }
         #expect(try Data(contentsOf: file) == newer)
         try FileManager.default.removeItem(at: folder)
     }

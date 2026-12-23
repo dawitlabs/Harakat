@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HapticRecipe: Codable, Equatable, Identifiable, Sendable {
+public struct HapticRecipe: Codable, Hashable, Identifiable, Sendable {
     public var id: String
     public var name: String
     public var pattern: HapticPattern

@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HapticEvent: Codable, Equatable, Identifiable, Sendable {
+public struct HapticEvent: Codable, Hashable, Identifiable, Sendable {
     public enum Kind: String, Codable, CaseIterable, Sendable { case tap, sustained, tone }
 
     public var id: UUID
@@ -50,7 +50,7 @@ public struct HapticEvent: Codable, Equatable, Identifiable, Sendable {
     public var end: Double { time + (kind == .tap ? HapticLimits.tapFootprint : duration) }
 }
 
-public struct HapticCurve: Codable, Equatable, Identifiable, Sendable {
+public struct HapticCurve: Codable, Hashable, Identifiable, Sendable {
     public enum Parameter: String, Codable, Sendable {
         case intensityMultiplier, sharpnessOffset
 
@@ -69,7 +69,7 @@ public struct HapticCurve: Codable, Equatable, Identifiable, Sendable {
         }
     }
 
-    public struct Point: Codable, Equatable, Sendable {
+    public struct Point: Codable, Hashable, Sendable {
         public var time: Double
         public var value: Double
 
@@ -119,7 +119,7 @@ public struct HapticCurve: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
-public struct HapticPattern: Codable, Equatable, Sendable {
+public struct HapticPattern: Codable, Hashable, Sendable {
     public var events: [HapticEvent]
     public var curves: [HapticCurve]
 
