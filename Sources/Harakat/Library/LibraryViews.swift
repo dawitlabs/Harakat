@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 
 struct MoreView: View {

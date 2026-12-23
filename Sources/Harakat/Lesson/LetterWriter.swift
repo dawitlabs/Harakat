@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 
 /// The letter as a pale guide. Going over it turns it black, and each mark written near it becomes a printed one.

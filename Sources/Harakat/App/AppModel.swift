@@ -1,7 +1,9 @@
 import HarakatCore
+import HarakatShared
 import Observation
 import OSLog
 import SwiftUI
+import WidgetKit
 
 @Observable
 final class AppModel {
@@ -70,17 +72,29 @@ final class AppModel {
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let calendar: () -> Calendar
     @ObservationIgnored private var draftSave: Task<Void, Never>?
+    @ObservationIgnored let reminders: Reminders?
+    @ObservationIgnored private var shared: Shared?
+    @ObservationIgnored private var waitingLink: AppLink?
+
+    /// What widgets and reminders are made from. They are only redone when it changes.
+    private struct Shared: Equatable {
+        let review: ReviewBook
+        let reminder: ReminderTime?
+        let today: LocalDay
+    }
     @ObservationIgnored private let signposter = OSSignposter(subsystem: "dev.dawit.harakat", category: "practice")
 
     init(
         catalog: Catalog,
         store: any StateStore,
         haptics: any HapticEngine,
+        reminders: Reminders? = nil,
         now: @escaping () -> Date = { Date() },
         calendar: @escaping () -> Calendar = { .autoupdatingCurrent }
     ) {
         self.catalog = catalog
         self.store = store
+        self.reminders = reminders
         saves = SaveQueue(store: store)
         self.now = now
         self.calendar = calendar
@@ -91,6 +105,7 @@ final class AppModel {
         self.haptics = controller
         lab = LabModel(haptics: controller)
         recorder.onRecordingChange = { controller.isSuspended = $0 }
+        reminders?.onOpen = { [weak self] in self?.follow($0) }
     }
 
     var today: LocalDay { LocalDay(now(), in: calendar()) }
@@ -130,7 +145,30 @@ final class AppModel {
         } else if !state.hasPractised {
             startSet(.shortVowels)
         }
+        shareProgress()
+        if let link = waitingLink {
+            waitingLink = nil
+            follow(link)
+        }
     }
+
+    func shareProgress() {
+        guard let reminders, launch == .ready else { return }
+        let next = Shared(review: state.review, reminder: state.preferences.reminder, today: today)
+        guard next != shared else { return }
+        if next.review != shared?.review {
+            SharedReview.write(next.review)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+        shared = next
+        let clock = calendar().dateComponents([.hour, .minute], from: now())
+        reminders.schedule(
+            next.review, at: next.reminder, today: next.today,
+            now: ReminderTime(hour: clock.hour ?? 0, minute: clock.minute ?? 0)
+        )
+    }
+
+    func sendExampleReminder() { reminders?.sendExample(today: today) }
 
     func updatePreferences(_ change: (inout Preferences) -> Void) {
         change(&state.preferences)
@@ -148,6 +186,7 @@ final class AppModel {
     func persist() {
         guard launch == .ready else { return }
         saves.save(state)
+        shareProgress()
     }
 
     func finishSaving() async {
@@ -178,6 +217,28 @@ extension AppModel {
         let items = planner.dueItems(review: state.review, today: today)
         guard !items.isEmpty else { return }
         open(engine.start(topic: .mixed, itemIDs: items, title: "Due today", at: now()))
+    }
+
+    /// Opens what a widget or a reminder points at. A set in progress stays in the list to resume.
+    func follow(_ link: AppLink) {
+        guard launch == .ready else {
+            waitingLink = link
+            return
+        }
+        sheet = nil
+        switch link {
+        case .review(let first):
+            let due = planner.dueItems(review: state.review, today: today, first: first)
+            if !due.isEmpty {
+                open(engine.start(topic: .mixed, itemIDs: due, title: "Due today", at: now()))
+            } else if let first, catalog[first] != nil {
+                practise([first], title: "One reading")
+            }
+        case .answer(let itemID, let choiceID):
+            guard let item = catalog[itemID], item.choices.contains(where: { $0.id == choiceID }) else { return }
+            practise([itemID], title: "One reading")
+            submit(.choice(choiceID))
+        }
     }
 
     func practise(_ itemIDs: [String], title: String) {

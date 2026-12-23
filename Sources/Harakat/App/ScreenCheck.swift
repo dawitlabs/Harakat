@@ -1,5 +1,6 @@
 #if DEBUG
 import HarakatCore
+import HarakatShared
 import SwiftUI
 
 /// Opens one screen with made-up progress in a throwaway folder, for screenshots. Saved progress is never read or written.

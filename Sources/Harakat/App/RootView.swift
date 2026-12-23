@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 import UIKit
 
@@ -21,8 +22,9 @@ struct RootView: View {
         .environment(\.layoutDirection, .leftToRight)
         .environment(\.locale, Locale(identifier: "en"))
         .task { await model.load() }
+        .onOpenURL { AppLink($0).map(model.follow) }
         .onChange(of: scenePhase) { _, phase in
-            guard phase != .active else { return }
+            guard phase != .active else { return model.shareProgress() }
             model.stopSensoryOutput()
             model.recorder.stopRecording()
             model.lab.frames.stop()

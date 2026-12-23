@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 
 /// Everything answered in one set, in order. Trying one again never changes its first score.

@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 
 /// Two readings, one above the other, at the same size and the same time scale.

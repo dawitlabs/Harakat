@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 
 /// Marked Arabic with its marks in colour. For lessons and words, on one line.

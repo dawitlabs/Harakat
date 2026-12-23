@@ -3,19 +3,19 @@ import HarakatCore
 import SwiftUI
 
 /// A reading as outlines, with the marks apart from the letters so each can be coloured and moved.
-nonisolated struct LetterForm: Equatable {
-    var letters = Path()
-    var marks = Path()
-    var clusters: [ClosedRange<CGFloat>] = []
+public nonisolated struct LetterForm: Equatable {
+    public internal(set) var letters = Path()
+    public internal(set) var marks = Path()
+    public internal(set) var clusters: [ClosedRange<CGFloat>] = []
 
-    var bounds: CGRect { marks.isEmpty ? letters.boundingRect : letters.boundingRect.union(marks.boundingRect) }
-    var focus: CGPoint {
+    public var bounds: CGRect { marks.isEmpty ? letters.boundingRect : letters.boundingRect.union(marks.boundingRect) }
+    public var focus: CGPoint {
         let box = marks.isEmpty ? letters.boundingRect : marks.boundingRect
         return CGPoint(x: box.midX, y: box.midY)
     }
 }
 
-enum LetterForms {
+public enum LetterForms {
     private static var cache: [String: LetterForm] = [:]
     private static var sampleCache: [String: [[InkPoint]]] = [:]
     private static let size: CGFloat = 1000
@@ -29,7 +29,7 @@ enum LetterForms {
         return CTFontCreateWithFontDescriptor(first, size, nil)
     }()
 
-    static func form(_ text: String) -> LetterForm {
+    public static func form(_ text: String) -> LetterForm {
         if let known = cache[text] { return known }
         let made = make(text)
         cache[text] = made
@@ -37,7 +37,7 @@ enum LetterForms {
     }
 
     /// Room for any mark above or below, so a letter stays put while marks come and go.
-    static func roomyBounds(_ text: String) -> CGRect {
+    public static func roomyBounds(_ text: String) -> CGRect {
         let bare = Arabic.clusters(in: Arabic.withoutMarks(text))
         let above = bare.map { $0.base == " " ? " " : $0.applying(.fathah).applying(.shaddah).text }.joined()
         let below = bare.map { $0.base == " " ? " " : $0.applying(.kasrah).text }.joined()
@@ -45,7 +45,7 @@ enum LetterForms {
     }
 
     /// Points spread evenly over the ink of each letter, to tell tracing from writing next to it.
-    static func samples(_ text: String) -> [[InkPoint]] {
+    public static func samples(_ text: String) -> [[InkPoint]] {
         let bare = Arabic.withoutMarks(text)
         if let known = sampleCache[bare] { return known }
         let form = form(bare)
@@ -61,7 +61,7 @@ enum LetterForms {
         return made
     }
 
-    static func points(along path: Path) -> [CGPoint] {
+    public static func points(along path: Path) -> [CGPoint] {
         var points: [CGPoint] = []
         path.forEach { element in
             switch element {
@@ -139,8 +139,8 @@ enum LetterForms {
     }
 }
 
-nonisolated enum LetterFit {
-    static func transform(from box: CGRect, to rect: CGRect) -> CGAffineTransform {
+public nonisolated enum LetterFit {
+    public static func transform(from box: CGRect, to rect: CGRect) -> CGAffineTransform {
         guard box.width > 0, box.height > 0 else { return .identity }
         let scale = min(rect.width / box.width, rect.height / box.height)
         return CGAffineTransform(translationX: rect.midX, y: rect.midY)
@@ -149,15 +149,23 @@ nonisolated enum LetterFit {
     }
 }
 
-nonisolated struct GlyphShape: Shape {
-    let layoutDirectionBehavior = LayoutDirectionBehavior.fixed
+public nonisolated struct GlyphShape: Shape {
+    public let layoutDirectionBehavior = LayoutDirectionBehavior.fixed
     var outline: Path
     var box: CGRect
     var origin: CGPoint?
     var arrival: CGFloat = 1
     var swell: CGFloat = 1
 
-    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, CGRect.AnimatableData> {
+    public init(outline: Path, box: CGRect, origin: CGPoint? = nil, arrival: CGFloat = 1, swell: CGFloat = 1) {
+        self.outline = outline
+        self.box = box
+        self.origin = origin
+        self.arrival = arrival
+        self.swell = swell
+    }
+
+    public var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, CGRect.AnimatableData> {
         get { AnimatablePair(AnimatablePair(arrival, swell), box.animatableData) }
         set {
             arrival = newValue.first.first
@@ -166,7 +174,7 @@ nonisolated struct GlyphShape: Shape {
         }
     }
 
-    func path(in rect: CGRect) -> Path {
+    public func path(in rect: CGRect) -> Path {
         guard !outline.isEmpty else { return Path() }
         let own = outline.boundingRect
         var shift = CGSize.zero
@@ -180,17 +188,22 @@ nonisolated struct GlyphShape: Shape {
     }
 }
 
-nonisolated struct FloodShape: Shape {
-    let layoutDirectionBehavior = LayoutDirectionBehavior.fixed
+public nonisolated struct FloodShape: Shape {
+    public let layoutDirectionBehavior = LayoutDirectionBehavior.fixed
     var centre: CGPoint
     var progress: CGFloat
 
-    var animatableData: CGFloat {
+    public init(centre: CGPoint, progress: CGFloat) {
+        self.centre = centre
+        self.progress = progress
+    }
+
+    public var animatableData: CGFloat {
         get { progress }
         set { progress = newValue }
     }
 
-    func path(in rect: CGRect) -> Path {
+    public func path(in rect: CGRect) -> Path {
         let reach = hypot(max(centre.x - rect.minX, rect.maxX - centre.x), max(centre.y - rect.minY, rect.maxY - centre.y))
         let radius = max(0, reach * progress)
         return Path(ellipseIn: CGRect(x: centre.x - radius, y: centre.y - radius, width: radius * 2, height: radius * 2))

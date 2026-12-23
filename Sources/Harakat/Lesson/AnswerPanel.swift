@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 
 /// What the learner asked for after answering. The letter on screen follows it.

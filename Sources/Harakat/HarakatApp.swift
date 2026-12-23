@@ -37,6 +37,6 @@ struct HarakatApp: App {
         if let staged = ScreenCheck.model(catalog: catalog) { return staged }
         #endif
         let folder = URL.applicationSupportDirectory.appending(path: "Harakat", directoryHint: .isDirectory)
-        return AppModel(catalog: catalog, store: FileStateStore(directory: folder), haptics: CoreHapticsEngine())
+        return AppModel(catalog: catalog, store: FileStateStore(directory: folder), haptics: CoreHapticsEngine(), reminders: Reminders(catalog: catalog))
     }
 }

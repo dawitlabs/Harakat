@@ -1,4 +1,5 @@
 import HarakatCore
+import HarakatShared
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -13,6 +14,7 @@ struct SettingsView: View {
             Form {
                 reading
                 sound
+                RemindersSection()
                 Section {
                     Toggle("App haptics", isOn: binding(\.hapticsEnabled))
                     Picker("Lesson haptics", selection: binding(\.lessonHaptics.level)) {
@@ -140,6 +142,7 @@ struct PrivacyView: View {
         List {
             Text("Harakat has no account, no ads and no tracking. It never connects to the internet.")
             Text("Your answers, notes and settings are stored on this iPhone. If you back up your iPhone, they’re part of that backup.")
+            Text("Reminders are set on this iPhone, not sent from a server. Widgets read a copy of your review dates, kept on this iPhone too.")
             Text("Voice recordings are temporary. They’re deleted when you close the recorder, and any left behind are deleted the next time you open Harakat.")
             Text("Photos you scan are read on this iPhone and aren’t kept.")
             Text("Private practice stays in memory only. It’s gone when you leave it.")

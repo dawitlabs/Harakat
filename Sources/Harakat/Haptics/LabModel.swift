@@ -1,5 +1,6 @@
 import AVFoundation
 import HarakatCore
+import HarakatShared
 import Observation
 import QuartzCore
 import SwiftUI

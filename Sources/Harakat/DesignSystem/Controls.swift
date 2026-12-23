@@ -1,3 +1,4 @@
+import HarakatShared
 import SwiftUI
 
 struct PressStyle: ButtonStyle {
