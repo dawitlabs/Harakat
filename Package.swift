@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 
 import PackageDescription
 
@@ -9,16 +9,20 @@ let package = Package(
         .macOS(.v14),
     ],
     products: [
-        // An xtool project should contain exactly one library product,
-        // representing the main app.
         .library(
             name: "Harakat",
             targets: ["Harakat"]
         ),
     ],
+    dependencies: [.package(path: "Packages/HarakatCore")],
     targets: [
         .target(
-            name: "Harakat"
+            name: "Harakat",
+            dependencies: [.product(name: "HarakatCore", package: "HarakatCore")],
+            swiftSettings: [
+                .defaultIsolation(MainActor.self),
+                .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            ]
         ),
     ]
 )

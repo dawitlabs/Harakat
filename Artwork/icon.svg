@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Harakat</title>
+  <rect width="1024" height="1024" fill="#00695F"/>
+  <g fill="none" stroke-linecap="round" stroke-width="124" stroke="#FFFFFF">
+    <path id="stroke" d="M286 540 L738 316"/>
+    <path id="echo" d="M286 780 L738 556" stroke-opacity="0.42"/>
+  </g>
+</svg>
