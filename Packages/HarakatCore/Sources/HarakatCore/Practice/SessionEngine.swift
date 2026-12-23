@@ -57,7 +57,7 @@ public struct SessionEngine: Sendable {
             session.phase = .feedback
             append(.praise(itemID: item.id), to: &session)
         }
-        session.draft = Draft(mode: session.draft.mode, editor: MarkEditor(text: item.buildStart))
+        session.draft = Draft(mode: session.draft.mode, editor: editorAfter(submission, item: item, in: session))
 
         return .recorded(Attempt(
             id: id, sessionID: session.id, stepID: step.id, itemID: item.id, date: date,
@@ -152,6 +152,12 @@ public struct SessionEngine: Sendable {
         } else {
             session.phase = .retry
         }
+    }
+
+    /// A missed build stays on screen, because its correction points at the marks that were placed.
+    private func editorAfter(_ submission: Submission, item: LessonItem, in session: PracticeSession) -> MarkEditor {
+        if case .built = submission, session.phase == .retry { return session.draft.editor }
+        return MarkEditor(text: item.buildStart)
     }
 
     private func queueRecheck(of itemID: String, in session: inout PracticeSession) {

@@ -92,6 +92,18 @@ import Testing
         #expect(!engine.isBuildOnly(session))
     }
 
+    @Test func aMissedBuildStaysOnScreenUntilTheAnswerIsShown() {
+        var session = firstSet()
+        session.draft.mode = .building
+        for tries in 1...SessionEngine.triesBeforeReveal {
+            session.draft.editor.place(.kasrah, on: 0)
+            engine.submit(.built(session.draft.editor.text), id: UUID(), to: &session, at: now)
+            let isShown = tries == SessionEngine.triesBeforeReveal
+            #expect(session.phase == (isShown ? .reveal : .retry))
+            #expect(Arabic.matches(session.draft.editor.text, isShown ? "س" : "سِ"))
+        }
+    }
+
     @Test func threeMissesRevealTheAnswer() {
         var session = firstSet()
         for choice in ["si", "su", "si"] { answer(choice, in: &session) }

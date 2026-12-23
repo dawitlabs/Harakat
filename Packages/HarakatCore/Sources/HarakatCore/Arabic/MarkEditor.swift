@@ -32,6 +32,16 @@ public struct MarkEditor: Codable, Equatable, Sendable {
         edit { $0.applying(mark) }
     }
 
+    public mutating func place(_ mark: Mark, on index: Int) {
+        select(index)
+        apply(mark)
+    }
+
+    public mutating func place(_ vowel: LongVowel, after index: Int) {
+        select(index)
+        insert(vowel)
+    }
+
     public mutating func remove(_ mark: Mark) {
         edit { $0.removing(mark) }
     }

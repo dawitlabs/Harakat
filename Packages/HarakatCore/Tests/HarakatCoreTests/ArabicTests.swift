@@ -64,6 +64,18 @@ import Testing
         #expect(Arabic.matches(editor.text, "دَسَ"))
     }
 
+    @Test func droppingAMarkChangesOnlyTheLetterUnderIt() {
+        var editor = MarkEditor(text: "درس")
+        editor.place(.shaddah, on: 1)
+        editor.place(.fathah, on: 1)
+        #expect(Arabic.matches(editor.text, "درَّس") && editor.selection == 1)
+        editor.place(.alif, after: 0)
+        #expect(Arabic.matches(editor.text, "دارَّس") && editor.selection == 1)
+        editor.undo()
+        editor.place(.kasrah, on: 7)
+        #expect(Arabic.matches(editor.text, "درِّس"))
+    }
+
     @Test(arguments: [("saa", "sā"), ("SII", "sī"), ("as salaamu", "as-salāmu"), ("'alaykum", "ʿalaykum")])
     func romanisationAcceptsTypedForms(typed: String, stored: String) {
         #expect(Romanisation.normalise(typed) == Romanisation.normalise(stored))
