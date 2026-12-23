@@ -13,6 +13,17 @@ extension Destination {
         }
     }
 
+    var detail: String {
+        switch self {
+        case .lessons: "Six topics, from one mark to whole phrases"
+        case .saved: "Examples, notebooks and your own words"
+        case .review: "Readings coming back to you"
+        case .pronunciation: "Letters, sounds and what gets held"
+        case .progress: "Every reading you’ve met"
+        case .hapticsLab: "Feel, make and tune the vibrations"
+        }
+    }
+
     var symbol: String {
         switch self {
         case .lessons: "book"

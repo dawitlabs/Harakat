@@ -86,8 +86,7 @@ struct ComposerView: View {
             Button("Add tone") { selection = document.add(.tone, at: nextStart) }
             Button("Line up to 10 ms") { document.quantise() }
         }
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.capsule)
+        .buttonStyle(ChipButtonStyle())
     }
 
     private var nextStart: Double {
@@ -234,9 +233,9 @@ struct ComposerTimeline: View {
         let size = event.kind == .tap ? 14 : max(14, length * scale)
         return ZStack(alignment: .trailing) {
             RoundedRectangle(cornerRadius: 7)
-                .fill(Color.harakatAccent.opacity(event.isMuted ? 0.2 : 0.4 + 0.6 * event.intensity))
+                .fill((event.kind == .tap ? Color.ink : .mark).opacity(event.isMuted ? 0.2 : 0.4 + 0.6 * event.intensity))
                 .overlay {
-                    if isSelected { RoundedRectangle(cornerRadius: 7).strokeBorder(.primary, lineWidth: 2) }
+                    if isSelected { RoundedRectangle(cornerRadius: 7).strokeBorder(Color.ink, lineWidth: 2) }
                 }
                 .frame(width: size, height: 30)
             if isSelected, event.kind != .tap {
@@ -364,7 +363,7 @@ struct EventInspector: View {
             }
         }
         .padding(16)
-        .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 16))
+        .background(Color.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private func binding(_ path: WritableKeyPath<HapticEvent, Double>) -> Binding<Double> {

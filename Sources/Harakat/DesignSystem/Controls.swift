@@ -1,43 +1,140 @@
 import SwiftUI
 
-struct PrimaryButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
+struct PressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.body.weight(.semibold))
+            .contentShape(.rect)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.95 : 1)
+            .opacity(configuration.isPressed && reduceMotion ? 0.7 : 1)
+            .animation(.press, value: configuration.isPressed)
+    }
+}
+
+struct PrimaryButtonStyle: ButtonStyle {
+    var isOnMark = false
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.title3.weight(.semibold))
             .multilineTextAlignment(.center)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 24)
             .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: Space.choiceHeight)
-            .foregroundStyle(Color.onAccent)
-            .background(Color.harakatAccent, in: .rect(cornerRadius: 16))
-            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.4)
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .foregroundStyle(isOnMark ? Color.white : .ground)
+            .background(isOnMark ? Color.inkOnMark : .ink, in: .rect(cornerRadius: Space.corner, style: .continuous))
+            .opacity(isEnabled ? 1 : 0.3)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.96 : 1)
+            .opacity(configuration.isPressed && reduceMotion ? 0.75 : 1)
+            .animation(.press, value: configuration.isPressed)
             .contentShape(.rect)
     }
 }
 
 struct QuietButtonStyle: ButtonStyle {
     var isSelected = false
+    var isOnMark = false
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .fontWeight(.medium)
             .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: Space.choiceHeight)
-            .foregroundStyle(.primary)
-            .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 16))
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .foregroundStyle(ink)
+            .background(fill, in: .rect(cornerRadius: 28, style: .continuous))
             .overlay {
-                if isSelected || contrast == .increased {
-                    RoundedRectangle(cornerRadius: 16)
-                        .strokeBorder(isSelected ? Color.harakatAccent : .secondary, lineWidth: isSelected ? 2 : 1)
+                if contrast == .increased {
+                    RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(ink, lineWidth: 1)
                 }
             }
-            .opacity(isEnabled ? (configuration.isPressed ? 0.6 : 1) : 0.45)
+            .opacity(isEnabled ? 1 : 0.4)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.96 : 1)
+            .opacity(configuration.isPressed && reduceMotion ? 0.7 : 1)
+            .animation(.press, value: configuration.isPressed)
             .contentShape(.rect)
+    }
+
+    private var ink: Color {
+        if isOnMark { return .inkOnMark }
+        return isSelected ? .ground : .ink
+    }
+
+    private var fill: Color {
+        if isOnMark { return .white.opacity(0.32) }
+        return isSelected ? .ink : .surface
+    }
+}
+
+struct ChipButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.callout.weight(.semibold))
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 16)
+            .frame(minHeight: Space.hitTarget)
+            .background(Color.surface, in: .capsule)
+            .opacity(isEnabled ? 1 : 0.4)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.95 : 1)
+            .opacity(configuration.isPressed && reduceMotion ? 0.7 : 1)
+            .animation(.press, value: configuration.isPressed)
+            .contentShape(.capsule)
+    }
+}
+
+struct Pill: View {
+    let title: String
+    var isFilled = true
+    var isOnMark = false
+    let action: () -> Void
+
+    var body: some View {
+        if isFilled {
+            Button(title, action: action).buttonStyle(PrimaryButtonStyle(isOnMark: isOnMark))
+        } else {
+            Button(title, action: action).buttonStyle(QuietButtonStyle(isOnMark: isOnMark))
+        }
+    }
+}
+
+/// Counts drawn as strokes, the same ones that stand for a consonant.
+struct TickProgress: View {
+    let count: Int
+    let total: Int
+    var ink = Color.ink
+
+    var body: some View {
+        FlowLayout(spacing: 4) {
+            ForEach(0..<total, id: \.self) { index in
+                Capsule().fill(ink).opacity(index < count ? 1 : 0.18).frame(width: 4, height: 20)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+struct MarkToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View { Toggle(configuration).tint(.mark) }
+}
+
+/// Two lines, the lower one shorter. SF Symbols has no two-line menu.
+struct MenuGlyph: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Capsule().frame(width: 22, height: 2.5)
+            Capsule().frame(width: 14, height: 2.5)
+        }
+        .frame(width: 24, height: 24)
     }
 }
 
@@ -115,9 +212,12 @@ struct TimingStrip: View {
         FlowLayout(spacing: 4) {
             ForEach(segments) { segment in
                 VStack(alignment: .leading, spacing: 4) {
-                    Capsule()
-                        .fill(fill(for: segment))
-                        .frame(width: max(16, CGFloat(segment.milliseconds) * Self.pointsPerMillisecond), height: 8)
+                    Group {
+                        if segment.isConsonant { TickShape().fill(fill(for: segment)) } else {
+                            RoundedRectangle(cornerRadius: 9, style: .continuous).fill(fill(for: segment))
+                        }
+                    }
+                    .frame(width: max(14, CGFloat(segment.milliseconds) * Self.pointsPerMillisecond), height: 28)
                     HStack(spacing: 2) {
                         Text(verbatim: segment.label).font(.footnote.weight(segment.isHeld ? .semibold : .regular))
                         if segment.isHeld { Text("held").font(.caption2) }
@@ -132,8 +232,7 @@ struct TimingStrip: View {
     }
 
     private func fill(for segment: SegmentBar) -> AnyShapeStyle {
-        if segment.id == activeID { return AnyShapeStyle(Color.primary) }
-        if segment.isHeld { return AnyShapeStyle(Color.harakatAccent) }
-        return AnyShapeStyle(segment.isConsonant ? Color.secondary : Color.secondary.opacity(0.45))
+        let colour = segment.isConsonant ? Color.ink : .mark
+        return AnyShapeStyle(colour.opacity(activeID == nil || segment.id == activeID ? 1 : 0.3))
     }
 }

@@ -157,7 +157,7 @@ public struct SessionEngine: Sendable {
     /// A missed build stays on screen, because its correction points at the marks that were placed.
     private func editorAfter(_ submission: Submission, item: LessonItem, in session: PracticeSession) -> MarkEditor {
         if case .built = submission, session.phase == .retry { return session.draft.editor }
-        return MarkEditor(text: item.buildStart)
+        return MarkEditor(startingFrom: item.buildStart)
     }
 
     private func queueRecheck(of itemID: String, in session: inout PracticeSession) {
@@ -183,7 +183,7 @@ public struct SessionEngine: Sendable {
             return
         }
         session.phase = .prompt
-        session.draft = Draft(editor: MarkEditor(text: item.buildStart))
+        session.draft = Draft(editor: MarkEditor(startingFrom: item.buildStart))
         append(.prompt(itemID: item.id, kind: step.kind), to: &session)
     }
 
@@ -223,6 +223,5 @@ public struct SessionEngine: Sendable {
         guard let step = session.currentStep else { return }
         let entry = Entry(id: makeID(), stepID: step.id, content: content)
         session.transcript.append(entry)
-        session.lastVisibleEntry = entry.id
     }
 }

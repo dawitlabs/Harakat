@@ -138,14 +138,14 @@ struct EnvelopeEditor: View {
         GeometryReader { proxy in
             let size = proxy.size
             ZStack {
-                RoundedRectangle(cornerRadius: 12).fill(Color(uiColor: .secondarySystemBackground))
+                RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.surface)
                 Path { path in
                     path.addLines(points.map { place($0, in: size) })
                 }
-                .stroke(Color.harakatAccent, lineWidth: 2)
+                .stroke(Color.mark, lineWidth: 4)
                 ForEach(Array(points.enumerated()), id: \.offset) { index, point in
                     Circle()
-                        .fill(Color.harakatAccent)
+                        .fill(Color.mark)
                         .frame(width: dragged == index ? 26 : 16)
                         .frame(width: Space.hitTarget, height: Space.hitTarget)
                         .contentShape(.circle)

@@ -32,15 +32,6 @@ public enum Mark: String, Codable, CaseIterable, Sendable, Identifiable {
         case .shaddah: "holds the consonant"
         }
     }
-
-    public var isShortVowel: Bool {
-        switch self {
-        case .fathah, .kasrah, .dammah: true
-        case .sukun, .shaddah: false
-        }
-    }
-
-    public var dottedCirclePreview: String { "\u{25CC}\(scalar)" }
 }
 
 public enum LongVowel: String, Codable, CaseIterable, Sendable, Identifiable {

@@ -32,6 +32,7 @@ struct SettingsView: View {
                     LabeledContent("Version", value: version)
                 }
             }
+            .groundedList()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -50,7 +51,7 @@ struct SettingsView: View {
             Toggle("Offer hints", isOn: binding(\.showsHints))
             NavigationLink("How sounds are written") { RomanisationKeyView() }
             VStack(alignment: .leading, spacing: 4) {
-                ArabicText("السَّلَامُ", size: 44)
+                ArabicText("السَّلَامُ", size: 52, mark: .mark)
                 Text("Text follows the size you choose in iPhone Settings, Display & Brightness, Text Size.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -143,6 +144,7 @@ struct PrivacyView: View {
             Text("Photos you scan are read on this iPhone and aren’t kept.")
             Text("Private practice stays in memory only. It’s gone when you leave it.")
         }
+        .groundedList()
         .navigationTitle("Privacy")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -164,6 +166,7 @@ struct CreditsView: View {
                 Text("The large Arabic letters are cut from Vazirmatn, © 2015 The Vazirmatn Project Authors, under the SIL Open Font License 1.1. Everything else uses Apple’s SF Symbols and SF Pro. The app icon was drawn for Harakat.")
             }
         }
+        .groundedList()
         .navigationTitle("Credits")
         .navigationBarTitleDisplayMode(.inline)
     }

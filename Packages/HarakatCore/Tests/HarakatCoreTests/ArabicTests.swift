@@ -64,6 +64,13 @@ import Testing
         #expect(Arabic.matches(editor.text, "دَسَ"))
     }
 
+    @Test func aWordToMarkStartsOnItsFirstLetter() {
+        var editor = MarkEditor(startingFrom: "درس")
+        editor.apply(.fathah)
+        #expect(Arabic.matches(editor.text, "دَرس") && editor.selection == 0)
+        #expect(MarkEditor(startingFrom: "").selection == nil)
+    }
+
     @Test func droppingAMarkChangesOnlyTheLetterUnderIt() {
         var editor = MarkEditor(text: "درس")
         editor.place(.shaddah, on: 1)

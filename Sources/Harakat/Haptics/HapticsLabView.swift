@@ -76,8 +76,7 @@ struct HapticsLabView: View {
                     model.updatePreferences { $0.soundLensRecipe = recipe.id }
                 }
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
+            .buttonStyle(ChipButtonStyle())
             if SoundRhythm.Texture(pattern) == nil {
                 Text("This touch is silent, so Sound Lens would keep its usual feel.")
                     .font(.footnote)
@@ -118,24 +117,14 @@ struct HapticsLabView: View {
     }
 
     private func links(_ title: String, _ rows: [Row]) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.title3.weight(.semibold))
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
             ForEach(rows) { row in
                 NavigationLink { row.destination } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: row.symbol).foregroundStyle(Color.harakatAccent).frame(width: 28)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(row.title)
-                            Text(row.detail).font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 8)
-                        Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                    }
-                    .frame(minHeight: Space.choiceHeight)
-                    .contentShape(.rect)
+                    LinkLabel(title: row.title, detail: row.detail, symbol: row.symbol)
                 }
-                .buttonStyle(.plain)
-                Divider()
+                .buttonStyle(PressStyle())
+                .padding(.horizontal, -4)
             }
         }
     }
@@ -189,8 +178,8 @@ struct LadderView: View {
                 HStack {
                     Text(verbatim: level(step)).monospacedDigit().frame(width: 60, alignment: .leading)
                     Capsule()
-                        .fill(isActive ? Color.primary : Color.harakatAccent.opacity(kind == .strength ? 1 : 0.35 + 0.65 * step.sharpness))
-                        .frame(width: max(4, 160 * (kind == .strength ? step.intensity : 0.65)), height: 10)
+                        .fill(isActive ? Color.ink : Color.mark.opacity(kind == .strength ? 1 : 0.35 + 0.65 * step.sharpness))
+                        .frame(width: max(4, 160 * (kind == .strength ? step.intensity : 0.65)), height: 26)
                     Spacer(minLength: 0)
                     if isActive { Image(systemName: "hand.tap.fill") }
                 }
@@ -253,6 +242,7 @@ struct SystemPaletteView: View {
                 Text("iOS decides how these feel. Soft and rigid are materials, not steps on a strength scale. They’re too short to stop.")
             }
         }
+        .groundedList()
         .navigationTitle("iOS effects")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -529,6 +519,7 @@ struct DiagnosticsView: View {
                     ForEach(Array(report.errors.enumerated()), id: \.offset) { Text(verbatim: $0.element) }
                 }
             }
+            .groundedList()
             .navigationTitle("Diagnostics")
             .navigationBarTitleDisplayMode(.inline)
         }

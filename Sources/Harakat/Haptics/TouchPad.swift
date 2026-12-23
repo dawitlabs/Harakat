@@ -50,13 +50,17 @@ struct TouchPad: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            RoundedRectangle(cornerRadius: 20).fill(Color(uiColor: .secondarySystemBackground))
+            RoundedRectangle(cornerRadius: Space.corner, style: .continuous)
+                .fill(isTouching ? Color.mark : .surface)
             axes
-            Canvas { context, size in drawTrail(in: context, size: size) }
+            Canvas { context, size in
+                drawField(in: context, size: size)
+                drawTrail(in: context, size: size)
+            }
             TouchSurface(onTouch: touch)
         }
-        .frame(height: 280)
-        .clipShape(.rect(cornerRadius: 20))
+        .frame(height: 340)
+        .clipShape(.rect(cornerRadius: Space.corner, style: .continuous))
         .accessibilityElement()
         .accessibilityLabel("Touch pad")
         .accessibilityHint("Left is round, right is crisp. Up is stronger. The sliders below do the same thing.")
@@ -83,9 +87,30 @@ struct TouchPad: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
-        .padding(14)
+        .foregroundStyle(isTouching ? Color.inkOnMark : .secondary)
+        .padding(20)
         .accessibilityHidden(true)
+    }
+
+    /// Round to crisp from left to right, faint to full from bottom to top, so the pad shows what each spot feels like.
+    private func drawField(in context: GraphicsContext, size: CGSize) {
+        let columns = 11, rows = 8
+        let area = CGRect(origin: .zero, size: size).insetBy(dx: 32, dy: 60)
+        let finger = isTouching ? samples.last.map { CGPoint(x: $0.sharpness * size.width, y: (1 - $0.intensity) * size.height) } : nil
+        for row in 0..<rows {
+            let strength = 1 - Double(row) / Double(rows - 1)
+            for column in 0..<columns {
+                let crispness = Double(column) / Double(columns - 1)
+                let centre = CGPoint(x: area.minX + crispness * area.width, y: area.minY + (1 - strength) * area.height)
+                let distance = finger.map { hypot($0.x - centre.x, $0.y - centre.y) } ?? .infinity
+                let swell = reduceMotion ? 1 : 1 + max(0, 1 - distance / 110)
+                let scale = (0.3 + 0.7 * strength) * swell
+                let width = (12 - 9 * crispness) * scale, height = (12 + 8 * crispness) * scale
+                let piece = CGRect(x: centre.x - width / 2, y: centre.y - height / 2, width: width, height: height)
+                let shade = isTouching ? Color.inkOnMark.opacity(0.35) : Color.ink.opacity(0.1 + 0.25 * strength)
+                context.fill(Path(roundedRect: piece, cornerRadius: width / 2), with: .color(shade))
+            }
+        }
     }
 
     private func drawTrail(in context: GraphicsContext, size: CGSize) {
@@ -95,8 +120,8 @@ struct TouchPad: View {
             var trail = Path()
             trail.addLines(points)
             context.stroke(
-                trail, with: .color(.harakatAccent.opacity(isTouching ? 0.7 : 0.35)),
-                style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round)
+                trail, with: .color(isTouching ? .white : .mark.opacity(0.5)),
+                style: StrokeStyle(lineWidth: isTouching ? 14 : 8, lineCap: .round, lineJoin: .round)
             )
         }
         var cross = Path()
@@ -104,11 +129,11 @@ struct TouchPad: View {
         cross.addLine(to: CGPoint(x: last.x, y: size.height))
         cross.move(to: CGPoint(x: 0, y: last.y))
         cross.addLine(to: CGPoint(x: size.width, y: last.y))
-        context.stroke(cross, with: .color(.secondary.opacity(0.5)), lineWidth: 1)
-        let radius = isTouching ? 16.0 : 8
+        context.stroke(cross, with: .color(isTouching ? .inkOnMark.opacity(0.35) : .secondary.opacity(0.5)), lineWidth: 1)
+        let radius = isTouching ? 34.0 : 10
         context.fill(
             Path(ellipseIn: CGRect(x: last.x - radius, y: last.y - radius, width: radius * 2, height: radius * 2)),
-            with: .color(.harakatAccent)
+            with: .color(isTouching ? .inkOnMark : .mark)
         )
     }
 

@@ -10,8 +10,8 @@ struct RecorderView: View {
             ScrollView {
                 VStack(spacing: Space.section) {
                     if let item = model.currentItem, model.session?.phase == .feedback || model.session?.phase == .reveal {
-                        ArabicText(item.arabic, size: 60, relativeTo: .largeTitle)
-                        Text(verbatim: item.romanised).font(.title2)
+                        LetterView(text: item.arabic).frame(height: 160)
+                        Text(verbatim: item.romanised).display(40)
                         TimingStrip(segments: item.reading.bars)
                     }
                     controls
@@ -22,6 +22,7 @@ struct RecorderView: View {
                 .padding(Space.margin)
                 .readableWidth()
             }
+            .background(Color.ground.ignoresSafeArea())
             .navigationTitle("Record yourself")
             .navigationBarTitleDisplayMode(.inline)
         }

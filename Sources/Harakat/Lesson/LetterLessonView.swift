@@ -13,10 +13,11 @@ struct LetterLessonView: View {
     @State private var tried: Set<String> = []
     @State private var isNudged = false
     @State private var returning: Task<Void, Never>?
+    @State private var aside: Aside?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     enum Focus: Hashable { case task, next }
 
-    private static let space = "lesson"
     private static let attemptSeconds = 1.3
 
     init(model: AppModel) {
@@ -33,37 +34,86 @@ struct LetterLessonView: View {
             ZStack {
                 ground
                 VStack(spacing: 0) {
-                    LessonTopBar(session: session, close: close)
-                    if session.isComplete {
-                        LessonFinish(session: session, again: again, close: close)
-                    } else if let item = model.currentItem {
-                        lesson(item, session: session, isAnswered: Self.isAnswered(session))
-                            .id(session.currentStep?.id)
-                            .transition(.opacity)
+                    LessonTopBar(session: session, item: model.currentItem, close: close)
+                    if let caption = caption(session) {
+                        Text(verbatim: caption)
+                            .font(.subheadline.weight(.medium))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 8)
+                            .padding(.bottom, 4)
+                    }
+                    if typeSize.isAccessibilitySize {
+                        ScrollView { stage(session) }.scrollIndicators(.hidden)
+                    } else {
+                        stage(session)
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 12)
                 .readableWidth()
             }
-            .coordinateSpace(.named(Self.space))
-            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .coordinateSpace(.named(LessonSpace.name))
             .toolbar(.hidden, for: .navigationBar)
             .onDisappear(perform: quiet)
+            .onChange(of: session.currentStep?.id) { _, _ in stepChanged() }
+            .onChange(of: session.isComplete) { _, _ in stepChanged() }
+            .onChange(of: Self.isAnswered(session)) { _, isAnswered in
+                guard isAnswered, flood < 1 else { return }
+                withAnimation(reduceMotion ? .default : .flood) { flood = 1 }
+            }
         }
+    }
+
+    @ViewBuilder
+    private func stage(_ session: PracticeSession) -> some View {
+        if session.isComplete {
+            LessonFinish(session: session, again: again, repeatOne: { model.practiseAgain($0) }, close: close)
+                .transition(.opacity)
+        } else if let item = model.currentItem {
+            lesson(item, session: session, isAnswered: Self.isAnswered(session))
+                .id(session.currentStep?.id)
+                .transition(.opacity)
+        }
+    }
+
+    private func caption(_ session: PracticeSession) -> String? {
+        if session.isComplete { return nil }
+        let kind: String? = switch session.currentStep?.kind {
+        case .recheck: "Once more"
+        case .again: "Extra practice"
+        default: nil
+        }
+        guard session.isPrivate else { return kind }
+        return ["Private, nothing is saved", kind].compactMap(\.self).joined(separator: " · ")
+    }
+
+    /// Skipping, retrying and starting a new set can all happen from a menu or a sheet.
+    private func stepChanged() {
+        guard let session = model.session else { return }
+        returning?.cancel()
+        player.reset()
+        let isFull = Self.isAnswered(session)
+        withAnimation(reduceMotion ? .default : .drain) {
+            attempt = nil
+            isTrying = false
+            tried = []
+            aside = nil
+            flood = isFull ? 1 : 0
+        }
+        focus = isFull ? .next : .task
     }
 
     private var ground: some View {
         ZStack {
-            Color.lessonGround
+            Color.ground
             if reduceMotion {
-                Color.lessonMark.opacity(flood)
+                Color.mark.opacity(flood)
             } else {
                 GeometryReader { geometry in
-                    let origin = geometry.frame(in: .named(Self.space)).origin
+                    let origin = geometry.frame(in: .named(LessonSpace.name)).origin
                     let centre = markCentre
                     FloodShape(centre: CGPoint(x: centre.x - origin.x, y: centre.y - origin.y), progress: flood)
-                        .fill(Color.lessonMark)
+                        .fill(Color.mark)
                 }
             }
         }
@@ -85,28 +135,73 @@ struct LetterLessonView: View {
     }
 
     private func lesson(_ item: LessonItem, session: PracticeSession, isAnswered: Bool) -> some View {
-        VStack(spacing: 0) {
+        let shown = isAnswered ? asideItem ?? item : item
+        let isBuilding = !isAnswered && session.draft.mode == .building
+        let rise: AnyTransition = reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 40))
+        return VStack(spacing: 0) {
             headline(item, session: session, isAnswered: isAnswered)
-            letter(item, isAnswered: isAnswered)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 20)
+            if !isBuilding {
+                letter(shown, isAnswered: isAnswered)
+                    .id(shown.id)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.9)))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(height: typeSize.isAccessibilitySize ? 260 : nil)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 16)
+            }
             if isAnswered {
-                answer(item, wasRevealed: session.phase == .reveal)
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 40)))
+                AnswerPanel(
+                    item: item, shown: shown, aside: aside, wasRevealed: session.phase == .reveal,
+                    player: player, follow: follow, next: next, focus: $focus
+                )
+                .transition(rise)
             } else {
-                LessonChoices(item: item, tried: tried, selected: isTrying ? attempt?.id : nil, choose: choose)
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 40)))
+                Group {
+                    switch session.draft.mode {
+                    case .choices:
+                        LessonChoices(item: item, tried: tried, selected: isTrying ? attempt?.id : nil, choose: choose)
+                    case .typing:
+                        LessonTyping(item: item) { submit(.typed($0)) }
+                    case .building:
+                        LetterBuilder(letterFrame: $letterFrame) { submit(.built(session.draft.editor.text)) }
+                    }
+                }
+                .transition(rise)
+                LessonWays(session: session, item: item, change: change)
+                    .transition(rise)
             }
         }
     }
 
+    private var asideItem: LessonItem? {
+        guard case .example(let id) = aside else { return nil }
+        return model.catalog[id]
+    }
+
+    private func change(to mode: Draft.Mode) {
+        returning?.cancel()
+        withAnimation(reduceMotion ? .default : .change) {
+            isTrying = false
+            model.updateDraft { $0.mode = mode }
+        }
+        focus = .task
+    }
+
+    private func follow(_ next: Aside?) {
+        withAnimation(reduceMotion ? .default : .travel) { aside = next }
+        guard let shown = asideItem ?? model.currentItem else { return }
+        let words = next == .why ? shown.why : "\(shown.romanised). \(shown.praise)"
+        AccessibilityNotification.Announcement(words).post()
+        if next != .why { sound(shown, after: 0.4) }
+    }
+
     private func headline(_ item: LessonItem, session: PracticeSession, isAnswered: Bool) -> some View {
-        let correction = session.phase == .retry ? lastCorrection(session) : nil
-        return Text(verbatim: correction ?? item.prompt)
-            .font(correction == nil ? .title.weight(.semibold) : .title2.weight(.semibold))
-            .foregroundStyle(Color.lessonInk)
+        let message = isAnswered ? nil : message(session)
+        return Text(verbatim: message ?? prompt(item, session))
+            .font(message == nil ? .title.weight(.semibold) : .title2.weight(.semibold))
+            .foregroundStyle(Color.ink)
             .contentTransition(.opacity)
+            .animation(reduceMotion ? nil : .change, value: message)
             .frame(maxWidth: .infinity, minHeight: isAnswered ? 0 : 84, alignment: .topLeading)
             .frame(height: isAnswered ? 0 : nil)
             .opacity(isAnswered ? 0 : 1)
@@ -116,11 +211,18 @@ struct LetterLessonView: View {
             .accessibilityFocused($focus, equals: .task)
     }
 
-    private func lastCorrection(_ session: PracticeSession) -> String? {
-        guard let entry = session.transcript.last(where: { $0.stepID == session.currentStep?.id }),
-              case .correction(_, let correction) = entry.content, !correction.text.isEmpty
-        else { return nil }
-        return correction.text
+    private func prompt(_ item: LessonItem, _ session: PracticeSession) -> String {
+        session.draft.mode == .building && item.kind == .read ? "Build \(item.romanised) with marks." : item.prompt
+    }
+
+    private func message(_ session: PracticeSession) -> String? {
+        if let guidance = model.guidance { return guidance }
+        let entry = session.transcript.last { $0.stepID == session.currentStep?.id }
+        switch entry?.content {
+        case .correction(_, let correction) where !correction.text.isEmpty: return correction.text
+        case .note("Hint", let body, _): return body
+        default: return nil
+        }
     }
 
     @ViewBuilder
@@ -129,19 +231,19 @@ struct LetterLessonView: View {
         if let shown {
             LetterView(
                 text: shown, attempt: attempt?.arabic, isTrying: isTrying, neighbours: neighbours(of: item),
-                ink: isAnswered ? .inkOnMark : .lessonInk, mark: isAnswered ? .white : .lessonMark,
+                ink: isAnswered ? .inkOnMark : .ink, mark: isAnswered ? .white : .mark,
                 active: item.isFragment ? activeRole(item) : nil, isNudged: isNudged
             )
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("lesson")) } action: { letterFrame = $0 }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(LessonSpace.name)) } action: { letterFrame = $0 }
             .onTapGesture { touchLetter(item, isAnswered: isAnswered) }
         } else {
             Text(verbatim: item.romanised)
                 .font(.system(size: 120, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.3)
-                .foregroundStyle(Color.lessonInk)
+                .foregroundStyle(Color.ink)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("lesson")) } action: { letterFrame = $0 }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(LessonSpace.name)) } action: { letterFrame = $0 }
         }
     }
 
@@ -150,43 +252,18 @@ struct LetterLessonView: View {
         return item.reading.segments.first { $0.id == active }?.role
     }
 
-    private func answer(_ item: LessonItem, wasRevealed: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Text(verbatim: item.romanised)
-                    .font(.system(size: 60, weight: .semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.45)
-                if let meaning = item.meaning {
-                    Text(verbatim: meaning).font(.title3)
-                }
-            }
-            Text(verbatim: wasRevealed ? item.why : item.praise)
-                .font(.title3)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.bottom, 22)
-            SoundStrip(
-                segments: item.reading.segments, pattern: model.rhythm(for: item.reading),
-                label: item.romanised, player: player
-            )
-            .padding(.bottom, 16)
-            LessonPill(title: "Continue", action: next)
-                .padding(.horizontal, -8)
-                .accessibilityFocused($focus, equals: .next)
-        }
-        .foregroundStyle(Color.inkOnMark)
-        .padding(.horizontal, 8)
+    private func choose(_ choice: Choice) {
+        submit(.choice(choice.id), choice: choice)
     }
 
-    private func choose(_ choice: Choice) {
+    private func submit(_ submission: Submission, choice: Choice? = nil) {
         returning?.cancel()
         let step = model.session?.currentStep?.id
-        if model.session?.draft.mode != .choices { model.updateDraft { $0.mode = .choices } }
-        withAnimation(reduceMotion ? .default : .flood) { model.submit(.choice(choice.id)) }
-        guard let session = model.session, session.currentStep?.id == step else { return }
+        withAnimation(reduceMotion ? .default : .flood) { model.submit(submission) }
+        guard let session = model.session, session.currentStep?.id == step, model.guidance == nil else { return }
         if Self.isAnswered(session) {
             land(session)
-        } else if session.phase == .retry {
+        } else if session.phase == .retry, let choice {
             slide(choice)
         }
         announce(session)
@@ -198,10 +275,11 @@ struct LetterLessonView: View {
             flood = 1
         }
         focus = .next
-        guard let item = model.currentItem else { return }
-        player.play(
-            item.reading.segments, pattern: model.rhythm(for: item.reading), label: item.romanised, after: 0.75
-        )
+        if let item = model.currentItem { sound(item, after: 0.75) }
+    }
+
+    private func sound(_ item: LessonItem, after delay: Double = 0) {
+        player.play(item.reading.segments, pattern: model.rhythm(for: item.reading), label: item.romanised, after: delay)
     }
 
     private func slide(_ choice: Choice) {
@@ -218,7 +296,7 @@ struct LetterLessonView: View {
 
     private func touchLetter(_ item: LessonItem, isAnswered: Bool) {
         if isAnswered {
-            player.play(item.reading.segments, pattern: model.rhythm(for: item.reading), label: item.romanised)
+            sound(item)
             return
         }
         guard !isTrying, !isNudged else { return }
@@ -231,22 +309,12 @@ struct LetterLessonView: View {
 
     private func next() {
         quiet()
-        withAnimation(reduceMotion ? .default : .drain) {
-            model.advance()
-            attempt = nil
-            isTrying = false
-            tried = []
-            if model.session?.isComplete == false { flood = 0 }
-        }
-        focus = .task
+        withAnimation(reduceMotion ? .default : .drain) { model.advance() }
     }
 
     private func again() {
         guard let topic = model.session?.topic else { return }
-        withAnimation(reduceMotion ? .default : .drain) {
-            model.startSet(topic)
-            flood = 0
-        }
+        withAnimation(reduceMotion ? .default : .drain) { model.startSet(topic) }
     }
 
     private func close() {

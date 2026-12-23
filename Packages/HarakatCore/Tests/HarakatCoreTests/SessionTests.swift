@@ -252,6 +252,8 @@ import Testing
         #expect(book.states["a"]?.due == start.adding(days: 5))
         #expect(book.states["a"]?.streak == 0)
         #expect(book.due(on: start.adding(days: 4)).isEmpty)
+        #expect(book.upcoming(after: start.adding(days: 4)) == ["a"])
+        #expect(book.upcoming(after: start.adding(days: 5)).isEmpty)
         #expect(book.due(on: start.adding(days: 5)) == ["a"])
     }
 

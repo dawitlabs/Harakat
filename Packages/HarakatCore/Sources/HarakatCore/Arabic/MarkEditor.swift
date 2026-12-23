@@ -10,6 +10,12 @@ public struct MarkEditor: Codable, Equatable, Sendable {
         selection = Arabic.clusters(in: text).indices.last
     }
 
+    /// A word to mark is worked through from its first letter. Typing carries on from the last.
+    public init(startingFrom text: String) {
+        self.init(text: text)
+        select(0)
+    }
+
     public var clusters: [ArabicCluster] { Arabic.clusters(in: text) }
     public var canUndo: Bool { !history.isEmpty }
     public var isEmpty: Bool { text.isEmpty }

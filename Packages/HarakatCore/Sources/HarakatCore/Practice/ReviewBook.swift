@@ -29,8 +29,11 @@ public struct ReviewBook: Codable, Equatable, Sendable {
         )
     }
 
-    public func due(on today: LocalDay) -> [String] {
-        states.filter { $0.value.due <= today }
+    public func due(on today: LocalDay) -> [String] { items { $0 <= today } }
+    public func upcoming(after today: LocalDay) -> [String] { items { $0 > today } }
+
+    private func items(where isWanted: (LocalDay) -> Bool) -> [String] {
+        states.filter { isWanted($0.value.due) }
             .sorted { ($0.value.due, -$0.value.misses, $0.key) < ($1.value.due, -$1.value.misses, $1.key) }
             .map(\.key)
     }

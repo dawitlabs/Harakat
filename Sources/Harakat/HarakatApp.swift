@@ -8,7 +8,7 @@ struct HarakatApp: App {
     var body: some Scene {
         WindowGroup {
             if let model {
-                RootView().environment(model)
+                root.environment(model)
             } else {
                 ContentUnavailableView(
                     "The lessons didn’t load",
@@ -19,8 +19,23 @@ struct HarakatApp: App {
         }
     }
 
+    @ViewBuilder
+    private var root: some View {
+        #if DEBUG
+        Group {
+            if let page = ScreenCheck.page { page } else { RootView() }
+        }
+        .frame(width: ScreenCheck.size?.width, height: ScreenCheck.size?.height)
+        #else
+        RootView()
+        #endif
+    }
+
     private static func makeModel() -> AppModel? {
         guard let catalog = try? Catalog.bundled() else { return nil }
+        #if DEBUG
+        if let staged = ScreenCheck.model(catalog: catalog) { return staged }
+        #endif
         let folder = URL.applicationSupportDirectory.appending(path: "Harakat", directoryHint: .isDirectory)
         return AppModel(catalog: catalog, store: FileStateStore(directory: folder), haptics: CoreHapticsEngine())
     }

@@ -6,15 +6,16 @@ struct LetterView: View {
     var attempt: String?
     var isTrying = false
     var neighbours: [String] = []
-    var ink = Color.lessonInk
-    var mark = Color.lessonMark
+    var ink = Color.ink
+    var mark = Color.mark
     var active: SoundSegment.Role?
     var isNudged = false
+    var isRoomy = false
 
     var body: some View {
         let home = LetterForms.form(text)
         let other = LetterForms.form(attempt ?? text)
-        let box = Self.box(for: text, neighbours: neighbours)
+        let box = isRoomy ? LetterForms.roomyBounds(text) : Self.box(for: text, neighbours: neighbours)
         let keepsLetters = home.letters == other.letters
 
         ZStack {

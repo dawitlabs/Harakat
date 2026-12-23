@@ -83,7 +83,6 @@ public struct PracticeSession: Codable, Equatable, Identifiable, Sendable {
     public internal(set) var transcript: [Entry] = []
     public internal(set) var submissionIDs: Set<UUID> = []
     public var draft = Draft()
-    public var lastVisibleEntry: UUID?
 
     public var currentStep: Step? { steps.indices.contains(currentIndex) ? steps[currentIndex] : nil }
     public var scoredSteps: [Step] { steps.filter { $0.kind == .scored } }

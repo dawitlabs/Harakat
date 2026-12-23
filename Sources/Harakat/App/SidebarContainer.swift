@@ -32,7 +32,7 @@ struct SidebarContainer<Content: View, Sidebar: View>: View {
                     .accessibilityAddTraits(.isButton)
                 sidebar
                     .frame(width: width)
-                    .background(Color(uiColor: .systemBackground), ignoresSafeAreaEdges: .all)
+                    .background(Color.ground, ignoresSafeAreaEdges: .all)
                     .offset(x: shown - width)
                     .simultaneousGesture(dragGesture(width: width), including: isOpen ? .all : .subviews)
                     .accessibilityAddTraits(.isModal)

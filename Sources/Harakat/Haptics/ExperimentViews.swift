@@ -26,7 +26,7 @@ struct SyncTestView: View {
                     HStack(spacing: Space.related) {
                         ForEach(Self.beats, id: \.self) { beat in
                             Circle()
-                                .fill(isLit(beat) ? Color.harakatAccent : Color(uiColor: .secondarySystemBackground))
+                                .fill(isLit(beat) ? Color.mark : Color.surface)
                                 .overlay { Circle().strokeBorder(.separator) }
                         }
                     }
@@ -80,8 +80,11 @@ struct SpringDemoView: View {
     @State private var grabbed: CGSize?
     @State private var isPlaced = false
 
-    private static let start = CGSize(width: 0, height: 130)
+    private static let start = CGSize(width: 0, height: 140)
     private static let reach: CGFloat = 80
+    private static let mark = LetterForms.form("سَ").marks
+    private static let letter = CGRect(x: -100, y: -140, width: 200, height: 200)
+    private static let home = mark.boundingRect.applying(LetterFit.transform(from: LetterForms.form("سَ").bounds, to: letter))
 
     var body: some View {
         ScrollView {
@@ -103,22 +106,23 @@ struct SpringDemoView: View {
 
     private var stage: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 20).fill(Color(uiColor: .secondarySystemBackground))
-            ArabicText(isPlaced ? "سَ" : "س", size: 110, relativeTo: .largeTitle)
-                .contentTransition(.opacity)
-                .foregroundStyle(isPlaced ? Color.harakatAccent : .primary)
-                .offset(y: -40)
-            Text(verbatim: Mark.fathah.dottedCirclePreview)
-                .font(.system(size: 64))
-                .frame(width: 90, height: 90)
+            RoundedRectangle(cornerRadius: Space.corner, style: .continuous).fill(Color.surface)
+            LetterView(text: "س", neighbours: ["سَ"])
+                .frame(width: Self.letter.width, height: Self.letter.height)
+                .offset(x: Self.letter.midX, y: Self.letter.midY)
+            GlyphShape(outline: Self.mark, box: Self.mark.boundingRect)
+                .fill(Color.mark)
+                .frame(width: Self.home.width, height: Self.home.height)
+                .scaleEffect(grabbed == nil || reduceMotion ? 1 : 1.25)
+                .animation(.press, value: grabbed == nil)
+                .frame(width: 110, height: 90)
                 .contentShape(.rect)
-                .opacity(isPlaced && grabbed == nil ? 0 : 1)
                 .offset(offset)
                 .highPriorityGesture(dragging)
                 .accessibilityHidden(true)
         }
         .frame(height: 360)
-        .clipShape(.rect(cornerRadius: 20))
+        .clipShape(.rect(cornerRadius: Space.corner, style: .continuous))
     }
 
     private var dragging: some Gesture {
@@ -142,10 +146,10 @@ struct SpringDemoView: View {
             }
     }
 
-    private func distance(_ size: CGSize) -> CGFloat { hypot(size.width, size.height + 90) }
+    private func distance(_ size: CGSize) -> CGFloat { hypot(size.width - Self.home.midX, size.height - Self.home.midY) }
 
     private func settle(placed: Bool, velocity: CGFloat) {
-        let target = placed ? CGSize(width: 0, height: -90) : Self.start
+        let target = placed ? CGSize(width: Self.home.midX, height: Self.home.midY) : Self.start
         let remaining = target.height - offset.height
         let relative = abs(remaining) > 1 ? velocity / remaining : 0
         let spring = Spring(response: response / 1000, dampingRatio: damping)

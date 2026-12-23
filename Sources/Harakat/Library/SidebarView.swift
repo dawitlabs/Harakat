@@ -16,12 +16,12 @@ struct SidebarView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             if query.isEmpty { history } else { results }
-            Divider()
             Button {
                 model.isSidebarOpen = false
                 model.sheet = .settings
             } label: {
                 Label("Settings", systemImage: "gearshape")
+                    .font(.title3.weight(.medium))
                     .frame(maxWidth: .infinity, minHeight: Space.choiceHeight, alignment: .leading)
                     .contentShape(.rect)
             }
@@ -39,8 +39,10 @@ struct SidebarView: View {
                     model.startSet(model.session?.topic ?? .shortVowels, isPrivate: true)
                 }
             }
+            .font(.title3.weight(.medium))
             .buttonStyle(.plain)
             .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
 
             let groups = SessionGroups(model.state.sessions, showsArchive: showsArchive)
             if groups.isEmpty {
@@ -60,9 +62,12 @@ struct SidebarView: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
         }
         .listStyle(.plain)
+        .scrollContentBackground(.hidden)
     }
 
     private var results: some View {
@@ -128,16 +133,21 @@ struct SessionRow: View {
 
     var body: some View {
         Button { model.resume(session.id) } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: session.title).lineLimit(1)
-                Text(verbatim: session.isComplete ? session.summary.sentence : "On \(session.progressLabel)")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: session.title).font(.body.weight(.semibold)).lineLimit(1)
+                    Text(verbatim: session.isComplete ? session.summary.sentence : "On \(session.progressLabel)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                LetterView(text: glyph).frame(width: 48, height: 40).accessibilityHidden(true)
             }
-            .frame(maxWidth: .infinity, minHeight: Space.hitTarget, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .listRowBackground(Color.clear)
         .contextMenu { SessionActions(session: session) }
         .swipeActions(edge: .trailing) {
             Button("Delete", systemImage: "trash") { model.deleting = session.id }.tint(.red)
@@ -155,6 +165,11 @@ struct SessionRow: View {
             }
             .tint(.harakatAccent)
         }
+    }
+
+    private var glyph: String {
+        let hardest = session.troublesomeItem.flatMap { model.catalog[$0]?.arabic }
+        return hardest ?? session.steps.first.flatMap { model.catalog[$0.itemID]?.arabic } ?? session.topic.sample
     }
 }
 
@@ -177,7 +192,7 @@ struct SearchField: View {
         }
         .padding(.leading, 12)
         .frame(minHeight: Space.hitTarget)
-        .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 12))
+        .background(Color.surface, in: .capsule)
     }
 }
 
@@ -200,6 +215,7 @@ struct SearchResults: View {
                 Button { open(result.id) } label: { row(result) }.buttonStyle(.plain)
             }
             .listStyle(.plain)
+        .scrollContentBackground(.hidden)
         }
     }
 
@@ -222,7 +238,7 @@ struct SearchResults: View {
     private func row(_ result: SearchResult) -> some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(highlighted(result.item.romanised, isMatch: result.field == .romanised))
+                Text(highlighted(result.item.romanised, isMatch: result.field == .romanised)).font(.title3.weight(.semibold))
                 if let meaning = result.item.meaning {
                     Text(highlighted(meaning, isMatch: result.field == .meaning))
                         .font(.subheadline).foregroundStyle(.secondary)
@@ -231,8 +247,7 @@ struct SearchResults: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Spacer(minLength: 12)
-            ArabicText(result.item.arabic, size: 28)
-                .foregroundStyle(result.field == .arabic ? Color.harakatAccent : .primary)
+            ArabicText(result.item.arabic, size: 34, maxWidth: 130, mark: .mark)
         }
         .contentShape(.rect)
     }

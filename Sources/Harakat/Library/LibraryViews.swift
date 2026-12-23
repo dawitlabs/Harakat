@@ -10,35 +10,48 @@ struct MoreView: View {
             List {
                 Section {
                     ForEach(Destination.allCases) { destination in
-                        NavigationLink(value: destination) {
-                            Label(destination.title, systemImage: destination.symbol).frame(minHeight: Space.hitTarget)
-                        }
-                        .swipeActions { pinButton(destination) }
-                        .contextMenu { pinButton(destination) }
-                    }
-                }
-                Section {
-                    ForEach(model.preferences.pinned) { destination in
-                        Label(destination.title, systemImage: destination.symbol)
-                    }
-                    .onMove { from, to in model.updatePreferences { $0.pinned.move(fromOffsets: from, toOffset: to) } }
-                    .onDelete { offsets in model.updatePreferences { $0.pinned.remove(atOffsets: offsets) } }
-                } header: {
-                    HStack {
-                        Text("In the tab bar")
-                        Spacer()
-                        if !model.preferences.pinned.isEmpty { EditButton().font(.subheadline) }
+                        NavigationLink(value: destination) { row(destination) }
+                            .swipeActions { pinButton(destination) }
+                            .contextMenu { pinButton(destination) }
                     }
                 } footer: {
-                    Text("Pin up to two. Swipe a destination above to pin it.")
+                    Text("Swipe a row to keep it in the tab bar. There’s room for two.")
+                }
+                if !model.preferences.pinned.isEmpty {
+                    Section {
+                        ForEach(model.preferences.pinned) { destination in
+                            Label(destination.title, systemImage: destination.symbol)
+                        }
+                        .onMove { from, to in model.updatePreferences { $0.pinned.move(fromOffsets: from, toOffset: to) } }
+                        .onDelete { offsets in model.updatePreferences { $0.pinned.remove(atOffsets: offsets) } }
+                    } header: {
+                        HStack {
+                            Text("In the tab bar")
+                            Spacer()
+                            EditButton().font(.subheadline)
+                        }
+                    }
                 }
                 Section {
                     Button("Settings", systemImage: "gearshape") { model.sheet = .settings }.buttonStyle(.plain)
                 }
             }
+            .groundedList()
             .navigationTitle("More")
             .navigationDestination(for: Destination.self) { DestinationView(destination: $0) }
         }
+    }
+
+    private func row(_ destination: Destination) -> some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: destination.title).font(.title3.weight(.semibold))
+                Text(verbatim: destination.detail).font(.subheadline).foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: destination.symbol).foregroundStyle(Color.ink)
+        }
+        .padding(.vertical, 8)
     }
 
     @ViewBuilder
@@ -52,70 +65,6 @@ struct MoreView: View {
     }
 }
 
-struct LessonsView: View {
-    @Environment(AppModel.self) private var model
-    @State private var query = ""
-    @State private var opened: String?
-
-    var body: some View {
-        Group {
-            if query.isEmpty {
-                List(Topic.allCases.filter { $0 != .mixed }) { topic in
-                    NavigationLink {
-                        TopicDetailView(topic: topic)
-                    } label: {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(verbatim: topic.title).font(.body.weight(.medium))
-                                Text(verbatim: progress(topic)).font(.subheadline).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 12)
-                            ArabicText(topic.sample, size: 28)
-                        }
-                        .frame(minHeight: Space.choiceHeight)
-                    }
-                }
-                .listStyle(.plain)
-            } else {
-                SearchResults(query: query, scope: .all) { opened = $0 }
-            }
-        }
-        .navigationTitle("Lessons")
-        .searchable(text: $query, prompt: "Arabic, sound or meaning")
-        .navigationDestination(item: $opened) { ExampleView(itemID: $0) }
-    }
-
-    private func progress(_ topic: Topic) -> String {
-        let items = model.catalog.items(in: topic)
-        let met = items.filter { model.state.review.states[$0.id] != nil }.count
-        return "\(met) of \(items.count) practised"
-    }
-}
-
-struct TopicDetailView: View {
-    @Environment(AppModel.self) private var model
-    let topic: Topic
-
-    var body: some View {
-        List {
-            Section {
-                Text(verbatim: topic.preview)
-                Button("Practise five") { model.startSet(topic) }
-                    .buttonStyle(PrimaryButtonStyle())
-                    .listRowSeparator(.hidden)
-            }
-            Section("Examples") {
-                ForEach(model.catalog.items(in: topic)) { item in
-                    NavigationLink { ExampleView(itemID: item.id) } label: { ExampleRow(item: item) }
-                }
-            }
-        }
-        .listStyle(.plain)
-        .navigationTitle(topic.title)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 struct ExampleRow: View {
     @Environment(AppModel.self) private var model
     let item: LessonItem
@@ -123,150 +72,143 @@ struct ExampleRow: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                if model.preferences.showsRomanisation { Text(verbatim: item.romanised) }
-                Text(verbatim: item.meaning ?? "Sound fragment").font(.subheadline).foregroundStyle(.secondary)
+                if model.preferences.showsRomanisation { Text(verbatim: item.romanised).font(.title3.weight(.semibold)) }
+                Text(verbatim: item.meaning ?? "Sound").font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer(minLength: 12)
-            ArabicText(item.arabic, size: 28)
+            ArabicText(item.arabic, size: 34, maxWidth: 150, mark: .mark)
         }
+        .accessibilityElement(children: .combine)
     }
-}
-
-struct ExampleView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
-    let itemID: String
-    @State private var lens: Reading?
-
-    var body: some View {
-        if let item = model.catalog[itemID] {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    ArabicText(item.arabic, size: item.isFragment ? 88 : 60, relativeTo: .largeTitle)
-                        .frame(maxWidth: .infinity)
-                        .contextMenu {
-                            Button("Copy with marks", systemImage: "doc.on.doc") { UIPasteboard.general.string = item.arabic }
-                        }
-                    VStack(alignment: .leading, spacing: 4) {
-                        if model.preferences.showsRomanisation { Text(verbatim: item.romanised).font(.title2) }
-                        Text(verbatim: item.meaning ?? "A sound fragment, not a word").foregroundStyle(.secondary)
-                    }
-                    if item.kind != .concept || item.meaning != nil { TimingStrip(segments: item.reading.bars) }
-                    Text(verbatim: item.why).textSelection(.enabled)
-                    if model.canSpeak(item) {
-                        Button("Hear the iPhone voice", systemImage: "speaker.wave.2") {
-                            model.voice.speak(item.arabic, rate: model.preferences.speechRate)
-                        }
-                        .frame(minHeight: Space.hitTarget)
-                    }
-                    if let contrast = item.contrast {
-                        Button("Compare with \(contrast.romanised)") { lens = contrast }
-                            .buttonStyle(QuietButtonStyle())
-                    }
-                    Button("Practise this") {
-                        dismiss()
-                        model.sheet = nil
-                        model.practise([item.id], title: item.romanised)
-                    }
-                    .buttonStyle(PrimaryButtonStyle())
-                }
-                .padding(Space.margin)
-                .readableWidth()
-            }
-            .navigationTitle(Topic.containing(item.unit).title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu("Example actions", systemImage: "ellipsis") {
-                        Button(isSaved ? "Remove from saved" : "Save", systemImage: isSaved ? "bookmark.fill" : "bookmark") {
-                            model.toggleSaved(item.id)
-                        }
-                        ShareLink(item: item.shareText)
-                    }
-                }
-            }
-            .sheet(item: $lens) { SoundLensView(first: item.reading, second: $0) }
-            .onDisappear { model.voice.stop() }
-        } else {
-            ContentUnavailableView(
-                "This example isn’t available", systemImage: "questionmark",
-                description: Text("It may have been removed in an update. Search for the word to find a similar one.")
-            )
-        }
-    }
-
-    private var isSaved: Bool { model.state.savedItems.contains(itemID) }
-}
-
-extension Reading: @retroactive Identifiable {
-    public var id: String { arabic + romanised }
 }
 
 struct ReviewView: View {
     @Environment(AppModel.self) private var model
 
+    private static let upcomingShown = 9
+
     var body: some View {
         let due = model.state.review.due(on: model.today).compactMap { model.catalog[$0] }
-        Group {
-            if due.isEmpty {
-                ContentUnavailableView(
-                    "Nothing due today", systemImage: "arrow.counterclockwise",
-                    description: Text(verbatim: model.state.review.emptyMessage(today: model.today))
-                )
-            } else {
-                List {
-                    Button("Review \(min(due.count, SetPlanner.setSize))") { model.startReview() }
-                        .buttonStyle(PrimaryButtonStyle())
-                        .listRowSeparator(.hidden)
-                    Section("Waiting") {
-                        ForEach(due) { item in
-                            NavigationLink { ExampleView(itemID: item.id) } label: { ExampleRow(item: item) }
-                        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                if due.isEmpty {
+                    empty
+                } else {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(verbatim: "\(due.count)").display(120)
+                        Text(due.count == 1 ? "reading to look at again" : "readings to look at again").font(.title2)
+                        Pill(title: "Review \(min(due.count, SetPlanner.setSize))", isOnMark: true) { model.startReview() }
+                            .padding(.top, 24)
+                            .padding(.horizontal, -8)
                     }
+                    .foregroundStyle(Color.inkOnMark)
+                    .padding(24)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background { Color.mark.padding(.top, -900) }
+                    TileGrid(items: due).padding(16)
                 }
-                .listStyle(.plain)
             }
         }
-        .navigationTitle("Review")
+        .background(Color.ground.ignoresSafeArea())
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .navigationTitle(due.isEmpty ? "Review" : "")
+        .navigationBarTitleDisplayMode(due.isEmpty ? .automatic : .inline)
+    }
+
+    private var empty: some View {
+        let upcoming = model.state.review.upcoming(after: model.today).compactMap { model.catalog[$0] }
+        return VStack(alignment: .leading, spacing: 20) {
+            Text(verbatim: model.state.review.emptyMessage(today: model.today)).font(.title2)
+            Text("A reading comes back after 1 day, then 3, 7, 14 and 30 as you get it right. Miss it and it starts again.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+            Pill(title: "Practise something new") {
+                model.startSet(model.planner.suggestedTopic(review: model.state.review))
+            }
+            .padding(.horizontal, -8)
+            if !upcoming.isEmpty {
+                Text("Coming back").font(.title2.weight(.semibold)).padding(.top, 12).accessibilityAddTraits(.isHeader)
+                TileGrid(items: Array(upcoming.prefix(Self.upcomingShown))).padding(.horizontal, -8)
+            }
+        }
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 12)
+        .readableWidth()
     }
 }
 
 struct LearningProgressView: View {
     @Environment(AppModel.self) private var model
 
+    private struct Met: Identifiable {
+        let item: LessonItem
+        let isMet: Bool
+        var id: String { item.id }
+    }
+
     var body: some View {
         let scored = model.state.attempts.filter { $0.isFirstTry && $0.isScored }
-        Group {
-            if scored.isEmpty {
-                ContentUnavailableView(
-                    "No answers yet", systemImage: "chart.bar",
-                    description: Text("Answer one question and it will be counted here.")
-                )
-            } else {
-                List {
-                    Section {
-                        LabeledContent("Answers right first time", value: "\(scored.filter(\.isCorrect).count) of \(scored.count)")
-                        LabeledContent("Examples practised", value: "\(model.state.review.states.count) of \(model.catalog.items.count)")
-                    } footer: {
-                        Text("Private practice isn’t counted.")
-                    }
-                    Section("By topic") {
-                        ForEach(Topic.allCases.filter { $0 != .mixed }) { topic in topicRow(topic, scored) }
+        let wall = wall
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: "\(wall.filter(\.isMet).count)").display(112).contentTransition(.numericText())
+                    Text(verbatim: "of \(wall.count) readings met").font(.title2)
+                    Text(verbatim: scored.isEmpty
+                        ? "Answer one question and it fills in here."
+                        : "\(scored.filter(\.isCorrect).count) of \(scored.count) answers were right the first time.")
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 8)
+                }
+                .accessibilityElement(children: .combine)
+                FlowLayout(spacing: 16) {
+                    ForEach(wall) { entry in
+                        Button { model.sheet = .example(entry.item.id) } label: {
+                            ArabicText(entry.item.arabic, size: 40, maxWidth: 300, mark: .mark)
+                                .opacity(entry.isMet ? 1 : 0.16)
+                        }
+                        .buttonStyle(PressStyle())
+                        .accessibilityValue(entry.isMet ? "Met" : "Not met yet")
                     }
                 }
+                .environment(\.layoutDirection, .rightToLeft)
+                VStack(alignment: .leading, spacing: 20) {
+                    ForEach(Topic.allCases.filter { $0 != .mixed }) { topic in topicRow(topic, scored) }
+                }
+                Text("Private practice isn’t counted.").font(.footnote).foregroundStyle(.secondary)
             }
+            .foregroundStyle(Color.ink)
+            .padding(24)
+            .readableWidth()
         }
+        .background(Color.ground.ignoresSafeArea())
         .navigationTitle("Progress")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var wall: [Met] {
+        let states = model.state.review.states
+        let met = Set(model.catalog.items.filter { states[$0.id] != nil }.map(\.arabic))
+        var seen: Set<String> = []
+        let unique = model.catalog.items.filter { seen.insert($0.arabic).inserted }
+        return unique.map { Met(item: $0, isMet: met.contains($0.arabic)) }
     }
 
     private func topicRow(_ topic: Topic, _ scored: [Attempt]) -> some View {
         let ids = Set(model.catalog.items(in: topic).map(\.id))
         let tries = scored.filter { ids.contains($0.itemID) }
         let right = tries.filter(\.isCorrect).count
-        return VStack(alignment: .leading, spacing: 6) {
-            LabeledContent(topic.title, value: tries.isEmpty ? "Not started" : "\(right) of \(tries.count)")
-            ProgressView(value: Double(right), total: Double(max(1, tries.count))).accessibilityHidden(true)
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(verbatim: topic.title).font(.title3.weight(.semibold))
+                Spacer(minLength: 8)
+                Text(verbatim: tries.isEmpty ? "Not started" : "\(right) of \(tries.count) right first time")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            TickProgress(count: ids.filter { model.state.review.states[$0] != nil }.count, total: ids.count)
         }
-        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
     }
 }

@@ -94,16 +94,20 @@ struct SoundStrip: View {
     let pattern: HapticPattern
     let label: String
     let player: SoundPlayer
+    var span = 0.0
+    var height: CGFloat = 96
+    var ink = Color.inkOnMark
+    var vowel = Color.white
     @State private var began: Date?
 
     private static let fullWidth = 520.0
-    private static let height: CGFloat = 96
     private static let gap: CGFloat = 6
     private static let tap = 0.18
+    @ScaledMetric(relativeTo: .headline) private var labelHeight: CGFloat = 34
 
     var body: some View {
         GeometryReader { geometry in
-            let scale = geometry.size.width / max(Self.fullWidth, total)
+            let scale = geometry.size.width / max(Self.fullWidth, span, total)
             VStack(alignment: .leading, spacing: 8) {
                 ZStack(alignment: .leading) {
                     bars(scale).opacity(0.3)
@@ -111,7 +115,7 @@ struct SoundStrip: View {
                         Rectangle().frame(width: max(0, player.played * scale))
                     }
                 }
-                .frame(height: Self.height)
+                .frame(height: height)
                 HStack(spacing: 0) {
                     ForEach(segments) { segment in
                         Text(verbatim: segment.isHeld && segment.role == .consonant ? segment.sound + segment.sound : segment.sound)
@@ -126,8 +130,8 @@ struct SoundStrip: View {
             .contentShape(.rect)
             .gesture(drag(scale))
         }
-        .frame(height: Self.height + 34)
-        .foregroundStyle(Color.inkOnMark)
+        .frame(height: height + labelHeight)
+        .foregroundStyle(ink)
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement()
         .accessibilityLabel(Text(verbatim: segments.map(\.spokenDescription).joined(separator: ", ")))
@@ -147,8 +151,8 @@ struct SoundStrip: View {
             ForEach(segments) { segment in
                 Group {
                     switch segment.role {
-                    case .consonant: TickShape().fill(Color.inkOnMark)
-                    case .vowel: RoundedRectangle(cornerRadius: 28, style: .continuous).fill(.white)
+                    case .consonant: TickShape().fill(ink)
+                    case .vowel: RoundedRectangle(cornerRadius: min(28, height * 0.3), style: .continuous).fill(vowel)
                     }
                 }
                 .frame(width: width(segment, scale))

@@ -7,28 +7,10 @@ struct TopicPicker: View {
 
     var body: some View {
         NavigationStack {
-            List(Topic.allCases) { topic in
-                Button {
-                    dismiss()
-                    if topic != model.session?.topic { model.startSet(topic) }
-                } label: {
-                    HStack(spacing: 16) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: topic.title).font(.body.weight(.medium))
-                            Text(verbatim: topic.preview).font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 8)
-                        ArabicText(topic.sample, size: 26)
-                        Image(systemName: "checkmark")
-                            .foregroundStyle(Color.harakatAccent)
-                            .opacity(topic == model.session?.topic ? 1 : 0)
-                    }
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(topic == model.session?.topic ? .isSelected : [])
+            ScrollView {
+                VStack(spacing: 8) { ForEach(Topic.allCases, content: row) }.padding(16)
             }
-            .listStyle(.plain)
+            .background(Color.ground.ignoresSafeArea())
             .navigationTitle("Choose a lesson")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -36,6 +18,32 @@ struct TopicPicker: View {
             }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    private func row(_ topic: Topic) -> some View {
+        let isCurrent = model.isPractising && topic == model.session?.topic
+        return Button {
+            dismiss()
+            if !isCurrent { model.startSet(topic) }
+        } label: {
+            HStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: topic.title).font(.title3.weight(.semibold))
+                    Text(verbatim: topic.preview)
+                        .font(.subheadline)
+                        .foregroundStyle(isCurrent ? AnyShapeStyle(Color.ground.opacity(0.8)) : AnyShapeStyle(.secondary))
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                LetterView(text: topic.sample, ink: isCurrent ? .ground : .ink).frame(width: 84, height: 56)
+                if isCurrent { Image(systemName: "checkmark").fontWeight(.semibold) }
+            }
+            .foregroundStyle(isCurrent ? Color.ground : .ink)
+            .card(isCurrent ? .ink : .surface)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : .isButton)
     }
 }
 
@@ -53,6 +61,7 @@ struct PlusTray: View {
                     }
                 }
                 row("Listening practice", "headphones") { model.sheet = .listening }
+                row("Record yourself", "mic") { model.sheet = .recorder }
                 row("Letter chart", "tablecells") { model.sheet = .letterChart }
                 row("Saved examples", "bookmark") { model.sheet = .savedPicker }
                 row("Paste Arabic", "doc.on.clipboard") { model.sheet = .pasteWord }
@@ -61,7 +70,7 @@ struct PlusTray: View {
                     row("Scan a printed word", "text.viewfinder") { model.sheet = .scan }
                 }
             }
-            .listStyle(.plain)
+            .groundedList()
             .navigationTitle("Tools")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

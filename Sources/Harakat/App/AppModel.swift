@@ -16,7 +16,7 @@ final class AppModel {
     }
 
     enum Sheet: Identifiable, Equatable {
-        case topics, plus, listening, settings, letterChart, savedPicker, pasteWord, importText, scan, recorder, romanisationKey
+        case topics, plus, listening, settings, letterChart, savedPicker, pasteWord, importText, scan, recorder, romanisationKey, answers
         case lens(Reading, Reading, hidesFirstSound: Bool = false)
         case addToNotebook(itemID: String?, sessionID: UUID?)
         case report(itemID: String)
@@ -35,6 +35,7 @@ final class AppModel {
             case .scan: "scan"
             case .recorder: "recorder"
             case .romanisationKey: "romanisationKey"
+            case .answers: "answers"
             case .lens(let a, let b, let hides): "lens-\(a.arabic)-\(b.arabic)-\(hides)"
             case .addToNotebook(let item, let session): "notebook-\(item ?? "")-\(session?.uuidString ?? "")"
             case .report(let item): "report-\(item)"
@@ -161,7 +162,6 @@ extension AppModel {
 
     var currentItem: LessonItem? { session?.currentStep.flatMap { catalog[$0.itemID] } }
 
-    var dueCount: Int { state.review.due(on: today).filter { catalog[$0] != nil }.count }
 
     var resumable: PracticeSession? {
         state.sessions.filter { !$0.isComplete && !$0.isArchived && !$0.isUntouched }.max { $0.updatedAt < $1.updatedAt }
@@ -308,12 +308,6 @@ extension AppModel {
         saveSoon()
     }
 
-    func rememberVisibleEntry(_ id: UUID?) {
-        guard session?.lastVisibleEntry != id else { return }
-        change { $0.lastVisibleEntry = id }
-        saveSoon()
-    }
-
     private func saveSoon() {
         guard privateSession == nil else { return }
         draftSave?.cancel()
@@ -336,6 +330,15 @@ extension AppModel {
         let notebook = Notebook(name: name, createdAt: now())
         updateState { $0.notebooks.append(notebook) }
         return notebook.id
+    }
+
+    func add(_ itemID: String, to notebook: UUID) {
+        updateState { state in
+            guard let index = state.notebooks.firstIndex(where: { $0.id == notebook }),
+                  !state.notebooks[index].itemIDs.contains(itemID) else { return }
+            state.notebooks[index].itemIDs.append(itemID)
+        }
+        play(.saved)
     }
 
     func addNote(_ text: String) {

@@ -179,15 +179,32 @@ struct LabScreen: ViewModifier {
                             .font(.footnote.monospacedDigit())
                     }
                     Button("Stop", systemImage: "stop.fill") { model.stopSensoryOutput() }
-                        .buttonStyle(PrimaryButtonStyle())
+                        .buttonStyle(StopButtonStyle(isBusy: model.lab.isBusy))
                         .disabled(!model.lab.isBusy)
                 }
                 .padding(.horizontal, Space.margin)
                 .padding(.vertical, 8)
                 .readableWidth()
-                .background(.bar)
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.ground.ignoresSafeArea())
             .onDisappear { model.lab.stop() }
+    }
+}
+
+/// Always on screen, so it stays solid over the page and only takes colour while something plays.
+private struct StopButtonStyle: ButtonStyle {
+    let isBusy: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.title3.weight(.semibold))
+            .foregroundStyle(isBusy ? AnyShapeStyle(Color.inkOnMark) : AnyShapeStyle(.secondary))
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(isBusy ? Color.mark : .surface, in: .capsule)
+            .overlay { Capsule().strokeBorder(Color.ink.opacity(isBusy ? 0 : 0.1)) }
+            .opacity(configuration.isPressed ? 0.75 : 1)
+            .animation(.change, value: isBusy)
     }
 }
 
@@ -286,7 +303,7 @@ struct PatternShape: View {
         .accessibilityValue(Text(verbatim: summary))
     }
 
-    private func shade(_ sharpness: Double) -> Color { .harakatAccent.opacity(0.35 + 0.65 * sharpness) }
+    private func shade(_ sharpness: Double) -> Color { .mark.opacity(0.35 + 0.65 * sharpness) }
 
     private var summary: String {
         let strongest = pattern.audible.events.map(\.intensity).max() ?? 0

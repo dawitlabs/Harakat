@@ -87,6 +87,7 @@ struct WordReview<Header: View>: View {
                 }
             }
         }
+        .groundedList()
     }
 
     private func row(_ word: TextImport.Word) -> some View {
@@ -96,7 +97,7 @@ struct WordReview<Header: View>: View {
                     HStack {
                         Text("In a lesson").font(.subheadline).foregroundStyle(.secondary)
                         Spacer()
-                        ArabicText(word.text, size: 28)
+                        ArabicParagraph(text: word.text)
                     }
                 }
             } else {
@@ -105,9 +106,9 @@ struct WordReview<Header: View>: View {
                     added.insert(word.text)
                 }
                 .disabled(added.contains(word.text))
-                .buttonStyle(.bordered)
+                .buttonStyle(ChipButtonStyle())
                 Spacer()
-                ArabicText(word.text, size: 28)
+                ArabicParagraph(text: word.text)
             }
         }
     }

@@ -7,42 +7,37 @@ struct SavedView: View {
     @State private var isNaming = false
 
     var body: some View {
-        List {
-            Section("Notebooks") {
-                ForEach(model.state.notebooks) { notebook in
-                    NavigationLink { NotebookView(id: notebook.id) } label: {
-                        LabeledContent(notebook.name, value: "\(notebook.itemIDs.count + notebook.sessionIDs.count)")
-                    }
-                }
-                Button("New notebook", systemImage: "plus") { isNaming = true }
-            }
-            Section("Saved examples") {
-                if saved.isEmpty {
-                    Text("Tap the bookmark under any answer to keep it here.").foregroundStyle(.secondary)
-                }
-                ForEach(saved) { item in
-                    NavigationLink { ExampleView(itemID: item.id) } label: { ExampleRow(item: item) }
-                        .swipeActions {
-                            Button("Remove", systemImage: "bookmark.slash") { model.toggleSaved(item.id) }.tint(.gray)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 32) {
+                VStack(alignment: .leading, spacing: 12) {
+                    if saved.isEmpty {
+                        Text("Tap the bookmark on any answer to keep it here.").font(.title3).foregroundStyle(.secondary)
+                    } else {
+                        TileGrid(items: saved) { model.toggleSaved($0.id) }.padding(.horizontal, -8)
+                        Pill(title: "Practise these") {
+                            model.practise(Array(saved.prefix(SetPlanner.setSize)).map(\.id), title: "Saved examples")
                         }
-                }
-                if !saved.isEmpty {
-                    Button("Practise these", systemImage: "play") {
-                        model.practise(Array(saved.prefix(SetPlanner.setSize)).map(\.id), title: "Saved examples")
+                        .padding(.horizontal, -8)
+                        .padding(.top, 8)
                     }
                 }
-            }
-            if !model.state.notes.isEmpty {
-                Section {
-                    ForEach(model.state.notes) { note in ArabicText(note.text, size: 26) }
-                        .onDelete { offsets in model.updateState { $0.notes.remove(atOffsets: offsets) } }
-                } header: {
-                    Text("Your words")
-                } footer: {
-                    Text("Words you added yourself. Harakat doesn’t grade them.")
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Notebooks").font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                    ForEach(model.state.notebooks) { notebook in
+                        NavigationLink { NotebookView(id: notebook.id) } label: { cover(notebook) }
+                            .buttonStyle(PressStyle())
+                            .padding(.horizontal, -8)
+                    }
+                    Pill(title: "New notebook", isFilled: false) { isNaming = true }.padding(.horizontal, -8)
                 }
+                if !model.state.notes.isEmpty { notes }
             }
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 12)
+            .readableWidth()
         }
+        .background(Color.ground.ignoresSafeArea())
         .navigationTitle("Saved")
         .alert("New notebook", isPresented: $isNaming) {
             TextField("Name", text: $newName)
@@ -56,6 +51,40 @@ struct SavedView: View {
     }
 
     private var saved: [LessonItem] { model.state.savedItems.compactMap { model.catalog[$0] } }
+
+    private func cover(_ notebook: Notebook) -> some View {
+        let count = notebook.itemIDs.count + notebook.sessionIDs.count
+        return HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: notebook.name).font(.title3.weight(.semibold))
+                Text(verbatim: count == 0 ? "Empty" : "\(count) saved").font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            ForEach(notebook.itemIDs.prefix(3).compactMap { model.catalog[$0] }) { item in
+                LetterView(text: item.arabic).frame(width: 52, height: 44)
+            }
+            .accessibilityHidden(true)
+        }
+        .foregroundStyle(Color.ink)
+        .card()
+    }
+
+    private var notes: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Your words").font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            Text("Words you added yourself. Harakat doesn’t grade them.").font(.subheadline).foregroundStyle(.secondary)
+            ForEach(model.state.notes) { note in
+                HStack {
+                    IconButton(title: "Delete \(note.text)", symbol: "trash") {
+                        model.updateState { $0.notes.removeAll { $0.id == note.id } }
+                    }
+                    Spacer(minLength: 12)
+                    ArabicParagraph(text: note.text)
+                }
+                Divider()
+            }
+        }
+    }
 }
 
 struct NotebookView: View {
@@ -87,6 +116,7 @@ struct NotebookView: View {
                     }
                 }
             }
+            .groundedList()
             .navigationTitle(notebook.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -165,6 +195,7 @@ struct NotebookPicker: View {
                     }
                 }
             }
+            .groundedList()
             .navigationTitle("Add to notebook")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -201,15 +232,13 @@ struct SavedPicker: View {
                 if saved.isEmpty {
                     ContentUnavailableView(
                         "Nothing saved yet", systemImage: "bookmark",
-                        description: Text("Tap the bookmark under any answer to keep it here.")
+                        description: Text("Tap the bookmark on any answer to keep it here.")
                     )
                 } else {
-                    List(saved) { item in
-                        NavigationLink { ExampleView(itemID: item.id) } label: { ExampleRow(item: item) }
-                    }
-                    .listStyle(.plain)
+                    ScrollView { TileGrid(items: saved).padding(16) }
                 }
             }
+            .background(Color.ground.ignoresSafeArea())
             .navigationTitle("Saved examples")
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -234,6 +263,7 @@ struct ReportIssueView: View {
                     Text("This is stored on your iPhone only. It’s included when you export your data from Settings.")
                 }
             }
+            .groundedList()
             .navigationTitle("Report a problem")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

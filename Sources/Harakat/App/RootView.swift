@@ -9,13 +9,14 @@ struct RootView: View {
     var body: some View {
         Group {
             switch model.launch {
-            case .loading: Color(uiColor: .systemBackground).ignoresSafeArea()
+            case .loading: Color.ground.ignoresSafeArea()
             case .ready: MainView()
             case .blocked(let title, let message):
                 ContentUnavailableView(title, systemImage: "externaldrive.badge.exclamationmark", description: Text(verbatim: message))
             }
         }
-        .tint(.harakatAccent)
+        .tint(.ink)
+        .toggleStyle(MarkToggleStyle())
         .preferredColorScheme(model.preferences.appearance.colorScheme)
         .environment(\.layoutDirection, .leftToRight)
         .environment(\.locale, Locale(identifier: "en"))
@@ -115,6 +116,11 @@ struct SheetContent: View {
     let sheet: AppModel.Sheet
 
     var body: some View {
+        content.toggleStyle(MarkToggleStyle())
+    }
+
+    @ViewBuilder
+    private var content: some View {
         switch sheet {
         case .topics: TopicPicker()
         case .plus: PlusTray()
@@ -127,6 +133,7 @@ struct SheetContent: View {
         case .scan: ScanWordView()
         case .recorder: RecorderView()
         case .romanisationKey: SheetStack { RomanisationKeyView() }
+        case .answers: AnswersView()
         case .lens(let first, let second, let hides): SoundLensView(first: first, second: second, hidesFirstSound: hides)
         case .addToNotebook(let item, let session): NotebookPicker(itemID: item, sessionID: session)
         case .report(let item): ReportIssueView(itemID: item)

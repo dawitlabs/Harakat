@@ -6,8 +6,9 @@ import SwiftUI
 nonisolated struct LetterForm: Equatable {
     var letters = Path()
     var marks = Path()
+    var clusters: [ClosedRange<CGFloat>] = []
 
-    var bounds: CGRect { letters.boundingRect.union(marks.isEmpty ? letters.boundingRect : marks.boundingRect) }
+    var bounds: CGRect { marks.isEmpty ? letters.boundingRect : letters.boundingRect.union(marks.boundingRect) }
     var focus: CGPoint {
         let box = marks.isEmpty ? letters.boundingRect : marks.boundingRect
         return CGPoint(x: box.midX, y: box.midY)
@@ -33,6 +34,14 @@ enum LetterForms {
         return made
     }
 
+    /// Room for any mark above or below, so a letter stays put while marks come and go.
+    static func roomyBounds(_ text: String) -> CGRect {
+        let bare = Arabic.clusters(in: Arabic.withoutMarks(text))
+        let above = bare.map { $0.base == " " ? " " : $0.applying(.fathah).applying(.shaddah).text }.joined()
+        let below = bare.map { $0.base == " " ? " " : $0.applying(.kasrah).text }.joined()
+        return form(above).bounds.union(form(below).bounds)
+    }
+
     private struct PlacedGlyph {
         let id: CGGlyph
         let font: CTFont
@@ -40,12 +49,13 @@ enum LetterForms {
     }
 
     private static func make(_ text: String) -> LetterForm {
-        let (placed, width) = glyphs(in: text)
+        let line = line(text)
+        let width = CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
         var bare: [CGGlyph: Int] = [:]
-        for glyph in glyphs(in: Arabic.withoutMarks(text)).0 { bare[glyph.id, default: 0] += 1 }
+        for glyph in glyphs(in: Self.line(Arabic.withoutMarks(text))) { bare[glyph.id, default: 0] += 1 }
 
         var form = LetterForm()
-        for glyph in placed {
+        for glyph in glyphs(in: line) {
             // Right edges line up, so adding a letter on the left never moves the ones before it.
             var place = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: glyph.position.x - width, ty: -glyph.position.y)
             guard let outline = CTFontCreatePathForGlyph(glyph.font, glyph.id, &place) else { continue }
@@ -56,15 +66,24 @@ enum LetterForms {
                 form.marks.addPath(Path(outline))
             }
         }
+
+        var index = 0
+        for cluster in Arabic.clusters(in: text) {
+            let next = index + cluster.text.utf16.count
+            let edges = [index, next].map { CTLineGetOffsetForStringIndex(line, $0, nil) - width }
+            form.clusters.append(min(edges[0], edges[1])...max(edges[0], edges[1]))
+            index = next
+        }
         return form
     }
 
-    private static func glyphs(in text: String) -> ([PlacedGlyph], CGFloat) {
-        let attributed = NSAttributedString(
+    private static func line(_ text: String) -> CTLine {
+        CTLineCreateWithAttributedString(NSAttributedString(
             string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font]
-        )
-        let line = CTLineCreateWithAttributedString(attributed)
-        let width = CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
+        ))
+    }
+
+    private static func glyphs(in line: CTLine) -> [PlacedGlyph] {
         var result: [PlacedGlyph] = []
         for run in CTLineGetGlyphRuns(line) as? [CTRun] ?? [] {
             let count = CTRunGetGlyphCount(run)
@@ -78,7 +97,7 @@ enum LetterForms {
                 result.append(PlacedGlyph(id: ids[index], font: used, position: positions[index]))
             }
         }
-        return (result, width)
+        return result
     }
 }
 
@@ -93,17 +112,19 @@ nonisolated enum LetterFit {
 }
 
 nonisolated struct GlyphShape: Shape {
+    let layoutDirectionBehavior = LayoutDirectionBehavior.fixed
     var outline: Path
     var box: CGRect
     var origin: CGPoint?
     var arrival: CGFloat = 1
     var swell: CGFloat = 1
 
-    var animatableData: AnimatablePair<CGFloat, CGFloat> {
-        get { AnimatablePair(arrival, swell) }
+    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, CGRect.AnimatableData> {
+        get { AnimatablePair(AnimatablePair(arrival, swell), box.animatableData) }
         set {
-            arrival = newValue.first
-            swell = newValue.second
+            arrival = newValue.first.first
+            swell = newValue.first.second
+            box.animatableData = newValue.second
         }
     }
 
@@ -122,6 +143,7 @@ nonisolated struct GlyphShape: Shape {
 }
 
 nonisolated struct FloodShape: Shape {
+    let layoutDirectionBehavior = LayoutDirectionBehavior.fixed
     var centre: CGPoint
     var progress: CGFloat
 
