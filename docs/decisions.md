@@ -29,3 +29,12 @@
 - **A dragged mark floats above the finger** and snaps to the nearest letter, so the finger never covers it.
 - **The icon is حَ,** the first letter and vowel of ḥarakāt. Its stroke is drawn larger than in the typeface so it survives at 20 points.
 - **`ScreenCheck` exists only in debug builds.** It opens one screen with made-up progress in a throwaway folder, for screenshots.
+
+## Writing by hand (23 December 2026)
+
+- **The app reads strokes itself.** The reader is in `HarakatCore/Writing`, works offline and never sends or saves the ink. It knows five marks and three long vowels, not every Arabic letter.
+- **Tracing the letter is practice and is never graded.** The question already shows the letter, so only the marks and long vowels decide the answer.
+- **Place decides the meaning.** The same short line is fatḥah above and kasrah below. A curl is ḍammah above a letter and wāw after it.
+- **A stroke the app can't read is refused, not guessed.** A wrong guess would mark a right answer wrong.
+- **Each mark is written in one stroke.** Tests use strokes drawn by formulas, so the limits in `StrokeShape` may need tuning to real fingers.
+- **Words longer than four letters are written in parts,** so each letter stays big enough for a finger.

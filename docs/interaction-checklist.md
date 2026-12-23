@@ -20,6 +20,7 @@ One row for each pattern in section 02 of the brief.
 | Composer | `LessonTyping`, `LessonWays` | Empty, typed, guidance, wrong | Labelled send button, off when empty | Guidance for unexpected input | Drawn |
 | Plus tray | `PlusTray` | Build and scan rows hidden when they can't be used | Native list | Import and unknown words | Not seen yet |
 | Mark keyboard | `LetterBuilder` | Drag onto a letter, tap, undo, start over, Arabic keyboard | Every drag is also a tap. Each key says its name and effect | Mark order, vowel replacement, undo, dropping on one letter | Drawn |
+| Handwriting | `LetterWriter` | Traced, mark placed, unreadable, too small, undo, start over, long words in parts | Build it has the same marks as buttons. Each result is spoken | Every mark and long vowel, shaky strokes, scribbles refused, tracing, word parts | Not seen yet |
 | Dictation and voice | `RecorderView`, `ListeningView` | Empty, recording, recorded, playing, denied, failed | Text for every state | None | Not seen yet |
 | Expanded controls | Sheets and dialogs | One sheet at a time, cancel keeps data | Native | None | Not seen yet |
 | Settings | `SettingsView` | Every option listed in the brief | Native form | Preferences saved and restored | Drawn |
