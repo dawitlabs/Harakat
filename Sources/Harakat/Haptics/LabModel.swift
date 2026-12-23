@@ -212,7 +212,7 @@ struct LevelSlider: View {
             }
             .font(.subheadline)
             .accessibilityHidden(true)
-            Slider(value: $value, in: range, step: unit.isEmpty ? 0.01 : 10) {
+            Slider(value: rounded, in: range) {
                 Text(title)
             } minimumValueLabel: {
                 Text(low).font(.caption)
@@ -221,6 +221,11 @@ struct LevelSlider: View {
             }
             .accessibilityValue(Text(verbatim: shown))
         }
+    }
+
+    private var rounded: Binding<Double> {
+        let step = unit.isEmpty ? 0.01 : 10
+        return Binding { value } set: { value = min(max(($0 / step).rounded() * step, range.lowerBound), range.upperBound) }
     }
 
     private var shown: String {
