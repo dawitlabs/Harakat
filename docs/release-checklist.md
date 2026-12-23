@@ -2,17 +2,23 @@
 
 ## Blockers
 
-1. **The app has never run on an iPhone.** No phone was connected to this laptop, and there is no iPhone simulator on Linux. Layout, animation, sound, haptics and VoiceOver are all unseen.
-2. **The signing account needs a decision.** See below.
+1. **Nobody has checked the screens yet.** The release build was installed on an iPhone 13 Pro Max (iOS 27.0) on 23 December 2026. It started with no crash report. Layout, animation, sound, haptics and VoiceOver still need a person to look.
+2. **It is signed with a client's Apple account.** Dawit chose this for testing. A store release needs its own account.
 3. **The Arabic is unreviewed.** See [content-review.md](content-review.md).
 4. **There are no human recordings.** Lessons rely on what learners see and feel.
 5. **No beginner has tried it.** The brief asks for five.
 
 ## Before it goes on a phone
 
-xtool is signed in with a client's Apple key. Running `xtool dev` now would register `dev.dawit.harakat` in that client's account. Either sign xtool in to the right account first, or decide that this is fine.
+`xtool dev` signs with whichever Apple account xtool is signed in to. On this laptop that is a client's account, and Harakat's app ID is now registered there. Changing account later gives the app a different ID, so iOS treats it as a new app and progress does not carry over.
 
-Then connect and unlock the iPhone, tap Trust, turn on Developer Mode, and run `xtool dev`.
+Connect and unlock the iPhone, tap Trust, turn on Developer Mode, then run:
+
+```bash
+xtool dev run -c release --usb
+```
+
+Open the app by tapping its icon.
 
 ## First run on the phone
 

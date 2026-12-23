@@ -2,7 +2,7 @@
 
 One row for each pattern in section 02 of the brief.
 
-**Built** means it is in the code and the app compiles. **Tested** names the rule that a Linux test covers. No row has device evidence yet, because the app has not run on an iPhone.
+**Built** means it is in the code and the app compiles. **Tested** names the rule that a Linux test covers. No row has device evidence yet. The app starts on an iPhone 13 Pro Max, but nobody has checked its screens.
 
 | Pattern | Screen | States handled | Accessibility in code | Tested on Linux | Device evidence |
 |---|---|---|---|---|---|
