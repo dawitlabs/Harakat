@@ -22,6 +22,9 @@ let package = Package(
             swiftSettings: [
                 .defaultIsolation(MainActor.self),
                 .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            ],
+            linkerSettings: [
+                .unsafeFlags(["-platform_version", "ios", "17.0", "27.1"].flatMap { ["-Xlinker", $0] }),
             ]
         ),
     ]
