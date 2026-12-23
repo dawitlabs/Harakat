@@ -23,8 +23,10 @@ public struct SetPlanner: Sendable {
         return Array((dueItems + unseen + resting).prefix(Self.setSize))
     }
 
-    public func dueItems(review: ReviewBook, today: LocalDay) -> [String] {
-        Array(review.due(on: today).filter { catalog[$0] != nil }.prefix(Self.setSize))
+    public func dueItems(review: ReviewBook, today: LocalDay, first: String? = nil) -> [String] {
+        let due = review.due(on: today).filter { catalog[$0] != nil }
+        let lead = due.filter { $0 == first }
+        return Array((lead + due.filter { $0 != first }).prefix(Self.setSize))
     }
 
     public func suggestedTopic(review: ReviewBook) -> Topic {

@@ -23,6 +23,8 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var rhythmStyle: SoundRhythm.Style = .subtle
     public var soundLensRecipe: String?
     public var pinned: [Destination] = [.lessons, .review]
+    /// Optional, so progress saved before reminders existed still opens.
+    public var reminder: ReminderTime?
 
     public init() {}
 
