@@ -1,7 +1,6 @@
 version: 1
 bundleID: dev.dawit.harakat
 product: Harakat
-entitlementsPath: App/App.entitlements
 infoPath: App/Info.plist
 iconPath: Artwork/AppIcon.png
 resources:
@@ -11,6 +10,5 @@ resources:
 extensions:
   - product: HarakatWidget
     infoPath: App/Widget-Info.plist
-    entitlementsPath: App/Widget.entitlements
     resources:
       - App/HarakatLetters.ttf

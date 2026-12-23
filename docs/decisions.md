@@ -46,5 +46,5 @@
 - **Reminders only come on days when something is due, and stop after 14 days without opening the app.**
 - **No URL scheme is registered.** Widget links reach the app without one, so other apps can't open answers.
 - **New settings are optional values.** A required one would make older saved progress read as damaged.
-- **The widget's App Group is worked out from the app's own ID,** because xtool puts a prefix on both.
+- **The widget's App Group is worked out from the app's own ID,** because xtool may put a prefix on it. Without the group, widgets show readings but no due count.
 - **No buttons that work inside the widget, no Siri and no Control Center control.** They need App Intents data that Apple's Mac tools generate.

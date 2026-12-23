@@ -21,7 +21,7 @@ struct ReadingView: View {
     private func reading(_ glance: Glance) -> some View {
         switch family {
         case .accessoryInline:
-            Text(verbatim: glance.dueCount == 0 ? "Harakat: nothing due" : "Harakat: \(glance.summary)")
+            Text(verbatim: glance.line)
         case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
@@ -32,7 +32,7 @@ struct ReadingView: View {
                 WidgetLetter(text: glance.item.arabic, isOnLockScreen: true).frame(maxWidth: 72)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Which sound?").font(.headline)
-                    Text(verbatim: glance.dueCount == 0 ? "Tap to answer" : glance.summary).font(.subheadline)
+                    Text(verbatim: glance.due ?? "Tap to answer").font(.subheadline)
                 }
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)

@@ -27,7 +27,7 @@ nonisolated struct ReadingEntry: TimelineEntry {
 }
 
 nonisolated struct ReadingTimeline: TimelineProvider {
-    func placeholder(in context: Context) -> ReadingEntry { entries(for: ReviewBook(), at: [.now])[0] }
+    func placeholder(in context: Context) -> ReadingEntry { entries(for: nil, at: [.now])[0] }
 
     func getSnapshot(in context: Context, completion: @escaping (ReadingEntry) -> Void) {
         completion(entries(for: SharedReview.read(), at: [.now])[0])
@@ -38,7 +38,7 @@ nonisolated struct ReadingTimeline: TimelineProvider {
         completion(Timeline(entries: entries(for: SharedReview.read(), at: dates), policy: .atEnd))
     }
 
-    private func entries(for review: ReviewBook, at dates: [Date]) -> [ReadingEntry] {
+    private func entries(for review: ReviewBook?, at dates: [Date]) -> [ReadingEntry] {
         let planner = (try? Catalog.bundled()).map(GlancePlanner.init)
         return dates.map { date in
             ReadingEntry(date: date, glance: planner?.glance(review: review, at: date, calendar: .autoupdatingCurrent))

@@ -42,6 +42,14 @@ struct GlanceTests {
         #expect(glance.dueCount == 0 && glance.summary == "Which sound?")
     }
 
+    @Test func aWidgetThatCannotSeeReviewsNeverSaysNothingIsDue() throws {
+        let planner = GlancePlanner(catalog: catalog)
+        let blind = try #require(planner.glance(review: nil, at: date(23), calendar: calendar))
+        let clear = try #require(planner.glance(review: ReviewBook(), at: date(23), calendar: calendar))
+        #expect(blind.item == clear.item && blind.due == nil)
+        #expect(blind.line != "Nothing due" && clear.line == "Nothing due")
+    }
+
     @Test func aMissedReadingComesUpTheNextDay() throws {
         let planner = GlancePlanner(catalog: catalog), book = missed("sun.shams")
         let before = try #require(planner.glance(review: book, at: date(23), calendar: calendar))
