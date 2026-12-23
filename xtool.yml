@@ -4,3 +4,5 @@ infoPath: App/Info.plist
 iconPath: Artwork/AppIcon.png
 resources:
   - App/PrivacyInfo.xcprivacy
+  - App/HarakatLetters.ttf
+  - App/HarakatLetters-OFL.txt

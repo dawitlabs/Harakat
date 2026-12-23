@@ -11,3 +11,12 @@
 - **Built-in haptic recipes can't be changed.** Editing one makes a copy. "Restore built-in choices" resets what lessons and Sound Lens use and keeps personal recipes.
 - **Holds stop after 3 seconds and previews after 10.** These are product choices, not iPhone limits.
 - **English stays left to right on every iPhone, and digits are always Western.** Arabic text sets its own direction.
+
+## Lesson screen: the letter is the screen (23 December 2026)
+
+- Dawit rejected the first interface, which was stock SwiftUI. He chose a new direction from references: one huge letter, plus a sound you can drag across.
+- The ground is near black and white. The vowel mark is the only colour. A right answer floods the screen from the mark.
+- Red-orange never means "wrong". A wrong answer slides the mark to where that answer would put it, then back, with a written correction.
+- The letters are drawn as outlines from a bundled typeface, so the mark can be coloured and moved apart from its letter. The system font can't promise that.
+- The typeface is Vazirmatn at weight 640, cut down to Arabic (45 KB). Rubik and El Messiri were rejected because they misplaced marks. All 107 readings in the lessons were checked for a clean split between letters and marks.
+- The other screens keep the old look until this one is approved. `PracticeThreadView` and its parts stay until then.

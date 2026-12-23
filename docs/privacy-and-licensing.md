@@ -19,8 +19,12 @@
 |---|---|
 | Lessons | Written for Harakat |
 | Icon | Drawn for Harakat. The source is `Artwork/icon.svg`. |
-| Fonts and symbols | Apple's system fonts and SF Symbols, used through the system and not bundled |
+| Fonts and symbols | Apple's system fonts and SF Symbols, used through the system and not bundled. The large Arabic letters use a bundled open typeface, described below |
 | Speech | The iPhone's own Arabic voice, off by default. Not bundled. |
 | Packages | None from outside this repository |
 
 Apple does not allow SF Symbols in app icons or logos. The icon does not use one.
+
+## Bundled typeface
+
+`App/HarakatLetters.ttf` is a cut-down copy of Vazirmatn, © 2015 The Vazirmatn Project Authors, under the SIL Open Font License 1.1. The licence ships in the app as `HarakatLetters-OFL.txt`.

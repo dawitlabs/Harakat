@@ -161,7 +161,7 @@ struct CreditsView: View {
                 Text("No human recordings are included. When it’s turned on, speech comes from your iPhone’s own Arabic voice.")
             }
             Section("Design") {
-                Text("Symbols and typefaces are Apple’s SF Symbols, SF Pro and system Arabic. The app icon was drawn for Harakat.")
+                Text("The large Arabic letters are cut from Vazirmatn, © 2015 The Vazirmatn Project Authors, under the SIL Open Font License 1.1. Everything else uses Apple’s SF Symbols and SF Pro. The app icon was drawn for Harakat.")
             }
         }
         .navigationTitle("Credits")

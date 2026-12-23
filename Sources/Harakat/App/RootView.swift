@@ -44,7 +44,7 @@ struct MainView: View {
 
     var body: some View {
         @Bindable var model = model
-        SidebarContainer(isOpen: $model.isSidebarOpen, allowsEdgeSwipe: model.tab == .home) {
+        SidebarContainer(isOpen: $model.isSidebarOpen, allowsEdgeSwipe: model.tab == .home && !model.isPractising) {
             tabs
         } sidebar: {
             SidebarView()
@@ -87,7 +87,7 @@ struct HomeTab: View {
     var body: some View {
         NavigationStack {
             if model.isPractising, model.session != nil {
-                PracticeThreadView()
+                LetterLessonView(model: model)
                     .toolbar(.hidden, for: .tabBar)
             } else {
                 HomeView()
