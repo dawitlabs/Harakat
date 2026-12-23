@@ -1,0 +1,4050 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "short.s.a",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "سَ",
+      "romanised": "sa",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sa",
+          "label": "sa",
+          "arabic": "سَ",
+          "romanised": "sa",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "si",
+          "label": "si",
+          "arabic": "سِ",
+          "romanised": "si",
+          "isCorrect": false,
+          "hint": "The mark below gives i. Look above the letter."
+        },
+        {
+          "id": "su",
+          "label": "su",
+          "arabic": "سُ",
+          "romanised": "su",
+          "isCorrect": false,
+          "hint": "The small curl gives u. This one is a straight stroke."
+        }
+      ],
+      "accepted": [
+        "sa"
+      ],
+      "praise": "The little stroke above gives a short a.",
+      "why": "The letter is س, an s. The stroke above it is fatḥah, which adds a short a. So the two together say sa.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سِ",
+        "romanised": "si",
+        "meaning": null
+      },
+      "another": "transfer.b.a",
+      "opposite": "short.s.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.s.i",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "سِ",
+      "romanised": "si",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sa",
+          "label": "sa",
+          "arabic": "سَ",
+          "romanised": "sa",
+          "isCorrect": false,
+          "hint": "The mark above gives a. Look below the letter."
+        },
+        {
+          "id": "si",
+          "label": "si",
+          "arabic": "سِ",
+          "romanised": "si",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "su",
+          "label": "su",
+          "arabic": "سُ",
+          "romanised": "su",
+          "isCorrect": false,
+          "hint": "The small curl gives u. This is a straight stroke, below."
+        }
+      ],
+      "accepted": [
+        "si"
+      ],
+      "praise": "The little stroke below gives a short i.",
+      "why": "The stroke is the same shape as fatḥah, but it sits below the letter. Below means i. It is called kasrah.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سَ",
+        "romanised": "sa",
+        "meaning": null
+      },
+      "another": "transfer.b.i",
+      "opposite": "short.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.s.u",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "سُ",
+      "romanised": "su",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sa",
+          "label": "sa",
+          "arabic": "سَ",
+          "romanised": "sa",
+          "isCorrect": false,
+          "hint": "A straight stroke above gives a. This mark is curled."
+        },
+        {
+          "id": "si",
+          "label": "si",
+          "arabic": "سِ",
+          "romanised": "si",
+          "isCorrect": false,
+          "hint": "The i mark sits below. This one is above."
+        },
+        {
+          "id": "su",
+          "label": "su",
+          "arabic": "سُ",
+          "romanised": "su",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "su"
+      ],
+      "praise": "The small curl above gives a short u.",
+      "why": "The curl above the letter is ḍammah. It looks like a tiny و and adds a short u.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سَ",
+        "romanised": "sa",
+        "meaning": null
+      },
+      "another": "transfer.b.u",
+      "opposite": "short.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "transfer.b.a",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "بَ",
+      "romanised": "ba",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ba",
+          "label": "ba",
+          "arabic": "بَ",
+          "romanised": "ba",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "bi",
+          "label": "bi",
+          "arabic": "بِ",
+          "romanised": "bi",
+          "isCorrect": false,
+          "hint": "The dot belongs to the letter. The vowel mark is the stroke above."
+        },
+        {
+          "id": "bu",
+          "label": "bu",
+          "arabic": "بُ",
+          "romanised": "bu",
+          "isCorrect": false,
+          "hint": "The curl gives u. This is a straight stroke."
+        }
+      ],
+      "accepted": [
+        "ba"
+      ],
+      "praise": "New letter, same stroke above, same short a.",
+      "why": "The dot under ب is part of the letter b. Only the stroke above is the vowel, so this says ba.",
+      "leadIn": "Try a new letter",
+      "contrast": {
+        "arabic": "بِ",
+        "romanised": "bi",
+        "meaning": null
+      },
+      "another": "short.s.a",
+      "opposite": "transfer.b.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "transfer.b.i",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "بِ",
+      "romanised": "bi",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ba",
+          "label": "ba",
+          "arabic": "بَ",
+          "romanised": "ba",
+          "isCorrect": false,
+          "hint": "The a mark sits above the letter. Nothing is above this one."
+        },
+        {
+          "id": "bi",
+          "label": "bi",
+          "arabic": "بِ",
+          "romanised": "bi",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "bu",
+          "label": "bu",
+          "arabic": "بُ",
+          "romanised": "bu",
+          "isCorrect": false,
+          "hint": "The u mark is a curl above. This is a stroke below."
+        }
+      ],
+      "accepted": [
+        "bi"
+      ],
+      "praise": "The little stroke below gives a short i.",
+      "why": "There are two things below this letter. The dot makes it b. The stroke under the dot adds i.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "بَ",
+        "romanised": "ba",
+        "meaning": null
+      },
+      "another": "short.s.i",
+      "opposite": "transfer.b.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "transfer.b.u",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "بُ",
+      "romanised": "bu",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ba",
+          "label": "ba",
+          "arabic": "بَ",
+          "romanised": "ba",
+          "isCorrect": false,
+          "hint": "A straight stroke gives a. This mark is curled."
+        },
+        {
+          "id": "bi",
+          "label": "bi",
+          "arabic": "بِ",
+          "romanised": "bi",
+          "isCorrect": false,
+          "hint": "The i mark sits below. The dot below is part of the letter."
+        },
+        {
+          "id": "bu",
+          "label": "bu",
+          "arabic": "بُ",
+          "romanised": "bu",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "bu"
+      ],
+      "praise": "The small curl above gives a short u.",
+      "why": "ḍammah is the small curl above. It adds u to any letter.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "بَ",
+        "romanised": "ba",
+        "meaning": null
+      },
+      "another": "short.s.u",
+      "opposite": "transfer.b.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.t.i",
+      "unit": "shortVowels",
+      "kind": "choose",
+      "prompt": "Which one is ti?",
+      "base": null,
+      "arabic": "تِ",
+      "romanised": "ti",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ti",
+          "label": "تِ",
+          "arabic": "تِ",
+          "romanised": "ti",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "ta",
+          "label": "تَ",
+          "arabic": "تَ",
+          "romanised": "ta",
+          "isCorrect": false,
+          "hint": "The stroke is above."
+        },
+        {
+          "id": "tu",
+          "label": "تُ",
+          "arabic": "تُ",
+          "romanised": "tu",
+          "isCorrect": false,
+          "hint": "The mark is a curl."
+        }
+      ],
+      "accepted": [],
+      "praise": "The stroke below gives i.",
+      "why": "All three show ت, a t. Only one has the stroke below, which is the i sound.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "تَ",
+        "romanised": "ta",
+        "meaning": null
+      },
+      "another": "short.s.i",
+      "opposite": "short.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.l.u",
+      "unit": "shortVowels",
+      "kind": "choose",
+      "prompt": "Which one is lu?",
+      "base": null,
+      "arabic": "لُ",
+      "romanised": "lu",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "la",
+          "label": "لَ",
+          "arabic": "لَ",
+          "romanised": "la",
+          "isCorrect": false,
+          "hint": "A straight stroke above gives a."
+        },
+        {
+          "id": "lu",
+          "label": "لُ",
+          "arabic": "لُ",
+          "romanised": "lu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "li",
+          "label": "لِ",
+          "arabic": "لِ",
+          "romanised": "li",
+          "isCorrect": false,
+          "hint": "The stroke is below."
+        }
+      ],
+      "accepted": [],
+      "praise": "The curl above gives u.",
+      "why": "ل is l. The curl, ḍammah, adds u.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "لَ",
+        "romanised": "la",
+        "meaning": null
+      },
+      "another": "short.s.u",
+      "opposite": "short.s.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.m.i",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "مِ",
+      "romanised": "mi",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ma",
+          "label": "ma",
+          "arabic": "مَ",
+          "romanised": "ma",
+          "isCorrect": false,
+          "hint": "The a mark sits above. This stroke is below."
+        },
+        {
+          "id": "mi",
+          "label": "mi",
+          "arabic": "مِ",
+          "romanised": "mi",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "mu",
+          "label": "mu",
+          "arabic": "مُ",
+          "romanised": "mu",
+          "isCorrect": false,
+          "hint": "The u mark is a curl above. This is a stroke below."
+        }
+      ],
+      "accepted": [
+        "mi"
+      ],
+      "praise": "The little stroke below gives a short i.",
+      "why": "م is m. The stroke below is kasrah, a short i.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "مَ",
+        "romanised": "ma",
+        "meaning": null
+      },
+      "another": "short.t.i",
+      "opposite": "short.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.build.nu",
+      "unit": "shortVowels",
+      "kind": "edit",
+      "prompt": "Make nu from this letter.",
+      "base": "ن",
+      "arabic": "نُ",
+      "romanised": "nu",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "fathah",
+          "label": "Stroke above",
+          "arabic": "نَ",
+          "romanised": "na",
+          "isCorrect": false,
+          "hint": "A stroke above makes na. The u sound is a curl."
+        },
+        {
+          "id": "kasrah",
+          "label": "Stroke below",
+          "arabic": "نِ",
+          "romanised": "ni",
+          "isCorrect": false,
+          "hint": "A stroke below makes ni. The u sound is a curl above."
+        },
+        {
+          "id": "dammah",
+          "label": "Curl above",
+          "arabic": "نُ",
+          "romanised": "nu",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "The curl turns n into nu.",
+      "why": "A bare letter has no vowel of its own. ḍammah, the curl, adds u.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "نَ",
+        "romanised": "na",
+        "meaning": null
+      },
+      "another": "short.s.u",
+      "opposite": "short.s.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.kataba",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "كَتَبَ",
+      "romanised": "kataba",
+      "meaning": "he wrote",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "kataba",
+          "label": "kataba",
+          "arabic": "كَتَبَ",
+          "romanised": "kataba",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "kutiba",
+          "label": "kutiba",
+          "arabic": "كُتِبَ",
+          "romanised": "kutiba",
+          "isCorrect": false,
+          "hint": "It means “it was written”. Here every mark is a stroke above."
+        }
+      ],
+      "accepted": [
+        "kataba"
+      ],
+      "praise": "Three strokes above, three short a sounds.",
+      "why": "Read right to left, one letter at a time: ka, ta, ba.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "كُتِبَ",
+        "romanised": "kutiba",
+        "meaning": "it was written"
+      },
+      "another": "short.shariba",
+      "opposite": "short.kutiba",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.kutiba",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "كُتِبَ",
+      "romanised": "kutiba",
+      "meaning": "it was written",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "kataba",
+          "label": "kataba",
+          "arabic": "كَتَبَ",
+          "romanised": "kataba",
+          "isCorrect": false,
+          "hint": "It means “he wrote”. Look for the curl and the stroke below."
+        },
+        {
+          "id": "kutiba",
+          "label": "kutiba",
+          "arabic": "كُتِبَ",
+          "romanised": "kutiba",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "kutiba"
+      ],
+      "praise": "Curl, stroke below, stroke above: ku, ti, ba.",
+      "why": "Same three letters as كَتَبَ. The marks alone change the meaning.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "كَتَبَ",
+        "romanised": "kataba",
+        "meaning": "he wrote"
+      },
+      "another": "short.shariba",
+      "opposite": "short.kataba",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "short.shariba",
+      "unit": "shortVowels",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "شَرِبَ",
+      "romanised": "shariba",
+      "meaning": "he drank",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "shariba",
+          "label": "shariba",
+          "arabic": "شَرِبَ",
+          "romanised": "shariba",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "shuriba",
+          "label": "shuriba",
+          "arabic": "شُرِبَ",
+          "romanised": "shuriba",
+          "isCorrect": false,
+          "hint": "That starts with a curl. This word starts with a stroke above."
+        },
+        {
+          "id": "sharaba",
+          "label": "sharaba",
+          "arabic": null,
+          "romanised": "sharaba",
+          "isCorrect": false,
+          "hint": "Check the middle letter. Its stroke is below."
+        }
+      ],
+      "accepted": [
+        "shariba"
+      ],
+      "praise": "The middle stroke sits below, so it is ri.",
+      "why": "ش is one sound, sh. Then ri, then ba: shariba.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "شُرِبَ",
+        "romanised": "shuriba",
+        "meaning": "it was drunk"
+      },
+      "another": "short.kataba",
+      "opposite": "short.kutiba",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.s.a",
+      "unit": "length",
+      "kind": "edit",
+      "prompt": "Make this sound longer: sā.",
+      "base": "سَ",
+      "arabic": "سَا",
+      "romanised": "sā",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "alif",
+          "label": "Add alif",
+          "arabic": "سَا",
+          "romanised": "sā",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "shaddah",
+          "label": "Double the s",
+          "arabic": "سَّ",
+          "romanised": "ssa",
+          "isCorrect": false,
+          "hint": "The s is held. Here the vowel should last longer."
+        }
+      ],
+      "accepted": [],
+      "praise": "Alif holds the a. sa becomes sā.",
+      "why": "Fatḥah gives a short a. Put alif after it and the same a lasts about twice as long.",
+      "leadIn": "Try a longer sound",
+      "contrast": {
+        "arabic": "سَ",
+        "romanised": "sa",
+        "meaning": null
+      },
+      "another": "length.b.aa",
+      "opposite": "double.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.s.i",
+      "unit": "length",
+      "kind": "edit",
+      "prompt": "Make this sound longer: sī.",
+      "base": "سِ",
+      "arabic": "سِي",
+      "romanised": "sī",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ya",
+          "label": "Add yāʾ",
+          "arabic": "سِي",
+          "romanised": "sī",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "shaddah",
+          "label": "Double the s",
+          "arabic": "سِّ",
+          "romanised": "ssi",
+          "isCorrect": false,
+          "hint": "The s is held. Here the vowel should last longer."
+        }
+      ],
+      "accepted": [],
+      "praise": "Yāʾ holds the i. si becomes sī.",
+      "why": "Each short vowel has a partner letter. For i it is ي.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سِ",
+        "romanised": "si",
+        "meaning": null
+      },
+      "another": "length.b.ii",
+      "opposite": "double.s.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.s.u",
+      "unit": "length",
+      "kind": "edit",
+      "prompt": "Make this sound longer: sū.",
+      "base": "سُ",
+      "arabic": "سُو",
+      "romanised": "sū",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "shaddah",
+          "label": "Double the s",
+          "arabic": "سُّ",
+          "romanised": "ssu",
+          "isCorrect": false,
+          "hint": "The s is held. Here the vowel should last longer."
+        },
+        {
+          "id": "waw",
+          "label": "Add wāw",
+          "arabic": "سُو",
+          "romanised": "sū",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "Wāw holds the u. su becomes sū.",
+      "why": "The partner letter for u is و.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سُ",
+        "romanised": "su",
+        "meaning": null
+      },
+      "another": "length.m.uu",
+      "opposite": "double.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.s.aa.read",
+      "unit": "length",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "سَا",
+      "romanised": "sā",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sa",
+          "label": "sa",
+          "arabic": "سَ",
+          "romanised": "sa",
+          "isCorrect": false,
+          "hint": "Alif is here, so hold the vowel."
+        },
+        {
+          "id": "sā",
+          "label": "sā",
+          "arabic": "سَا",
+          "romanised": "sā",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "ssa",
+          "label": "ssa",
+          "arabic": "سَّ",
+          "romanised": "ssa",
+          "isCorrect": false,
+          "hint": "That holds the s. There is no shaddah here."
+        }
+      ],
+      "accepted": [
+        "sā"
+      ],
+      "praise": "The added letter holds the vowel.",
+      "why": "The stroke gives a. The tall letter after it is alif, which holds that a.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سَ",
+        "romanised": "sa",
+        "meaning": null
+      },
+      "another": "length.b.aa",
+      "opposite": "short.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.b.aa",
+      "unit": "length",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "بَا",
+      "romanised": "bā",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ba",
+          "label": "ba",
+          "arabic": "بَ",
+          "romanised": "ba",
+          "isCorrect": false,
+          "hint": "Alif follows, so hold the a."
+        },
+        {
+          "id": "bā",
+          "label": "bā",
+          "arabic": "بَا",
+          "romanised": "bā",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "bi",
+          "label": "bi",
+          "arabic": "بِ",
+          "romanised": "bi",
+          "isCorrect": false,
+          "hint": "The dot is part of the letter. The vowel stroke is above."
+        }
+      ],
+      "accepted": [
+        "bā"
+      ],
+      "praise": "Alif holds the a here too.",
+      "why": "بَ is ba. Add alif and it becomes bā.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "بَ",
+        "romanised": "ba",
+        "meaning": null
+      },
+      "another": "length.s.aa.read",
+      "opposite": "transfer.b.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.b.short",
+      "unit": "length",
+      "kind": "choose",
+      "prompt": "Which one is the short ba?",
+      "base": null,
+      "arabic": "بَ",
+      "romanised": "ba",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ba",
+          "label": "بَ",
+          "arabic": "بَ",
+          "romanised": "ba",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "baa",
+          "label": "بَا",
+          "arabic": "بَا",
+          "romanised": "bā",
+          "isCorrect": false,
+          "hint": "Alif holds the vowel."
+        }
+      ],
+      "accepted": [],
+      "praise": "No alif, so the a stays short.",
+      "why": "A stroke above gives a short a. Only a following alif makes it long.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "بَا",
+        "romanised": "bā",
+        "meaning": null
+      },
+      "another": "transfer.b.a",
+      "opposite": "length.b.aa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.b.ii",
+      "unit": "length",
+      "kind": "read",
+      "prompt": "Which sound do you see?",
+      "base": null,
+      "arabic": "بِي",
+      "romanised": "bī",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "bi",
+          "label": "bi",
+          "arabic": "بِ",
+          "romanised": "bi",
+          "isCorrect": false,
+          "hint": "Yāʾ follows, so hold the i."
+        },
+        {
+          "id": "bī",
+          "label": "bī",
+          "arabic": "بِي",
+          "romanised": "bī",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "bā",
+          "label": "bā",
+          "arabic": "بَا",
+          "romanised": "bā",
+          "isCorrect": false,
+          "hint": "The stroke is below, so the vowel is i."
+        }
+      ],
+      "accepted": [
+        "bī"
+      ],
+      "praise": "Yāʾ holds the i.",
+      "why": "The stroke below gives i, and ي after it holds that i.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "بِ",
+        "romanised": "bi",
+        "meaning": null
+      },
+      "another": "length.fii",
+      "opposite": "transfer.b.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.m.uu",
+      "unit": "length",
+      "kind": "choose",
+      "prompt": "Which one is mū?",
+      "base": null,
+      "arabic": "مُو",
+      "romanised": "mū",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "mu",
+          "label": "مُ",
+          "arabic": "مُ",
+          "romanised": "mu",
+          "isCorrect": false,
+          "hint": "The u is short. Look for the letter that holds u."
+        },
+        {
+          "id": "muu",
+          "label": "مُو",
+          "arabic": "مُو",
+          "romanised": "mū",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "maa",
+          "label": "مَا",
+          "arabic": "مَا",
+          "romanised": "mā",
+          "isCorrect": false,
+          "hint": "The vowel is a."
+        }
+      ],
+      "accepted": [],
+      "praise": "The curl gives u and wāw holds it.",
+      "why": "Two things are needed for ū: the curl, then و.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "مُ",
+        "romanised": "mu",
+        "meaning": null
+      },
+      "another": "length.s.u",
+      "opposite": "short.s.u",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.laa",
+      "unit": "length",
+      "kind": "edit",
+      "prompt": "Make the word lā, “no”.",
+      "base": "لَ",
+      "arabic": "لَا",
+      "romanised": "lā",
+      "meaning": "no",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "shaddah",
+          "label": "Double the l",
+          "arabic": "لَّ",
+          "romanised": "lla",
+          "isCorrect": false,
+          "hint": "That holds the l. The vowel is what lasts here."
+        },
+        {
+          "id": "alif",
+          "label": "Add alif",
+          "arabic": "لَا",
+          "romanised": "lā",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "Lām and alif join into one shape: لَا.",
+      "why": "When alif follows ل the two letters are written as one joined form. It still reads l, then a held ā.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "لَ",
+        "romanised": "la",
+        "meaning": null
+      },
+      "another": "length.s.aa.read",
+      "opposite": "short.l.u",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.qaala",
+      "unit": "length",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "قَالَ",
+      "romanised": "qāla",
+      "meaning": "he said",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "qala",
+          "label": "qala",
+          "arabic": null,
+          "romanised": "qala",
+          "isCorrect": false,
+          "hint": "Alif follows the first letter, so hold that a."
+        },
+        {
+          "id": "qāla",
+          "label": "qāla",
+          "arabic": "قَالَ",
+          "romanised": "qāla",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "qalaa",
+          "label": "qalā",
+          "arabic": null,
+          "romanised": "qalā",
+          "isCorrect": false,
+          "hint": "The alif comes after q, not at the end."
+        }
+      ],
+      "accepted": [
+        "qāla"
+      ],
+      "praise": "The first a is held, the last one is short.",
+      "why": "قَا is qā. لَ is la. Together: qāla.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "length.kaana",
+      "opposite": "short.kataba",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.kaana",
+      "unit": "length",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "كَانَ",
+      "romanised": "kāna",
+      "meaning": "he was",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "kana",
+          "label": "kana",
+          "arabic": null,
+          "romanised": "kana",
+          "isCorrect": false,
+          "hint": "Alif follows the first letter, so hold that a."
+        },
+        {
+          "id": "kāna",
+          "label": "kāna",
+          "arabic": "كَانَ",
+          "romanised": "kāna",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "kanna",
+          "label": "kanna",
+          "arabic": null,
+          "romanised": "kanna",
+          "isCorrect": false,
+          "hint": "There is no shaddah on the n. The alif holds the vowel."
+        }
+      ],
+      "accepted": [
+        "kāna"
+      ],
+      "praise": "Alif holds the first a.",
+      "why": "كَا is kā. نَ is na. Together: kāna.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "length.qaala",
+      "opposite": "short.kataba",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.kaataba",
+      "unit": "length",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "كَاتَبَ",
+      "romanised": "kātaba",
+      "meaning": "he corresponded with",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "kataba",
+          "label": "kataba",
+          "arabic": "كَتَبَ",
+          "romanised": "kataba",
+          "isCorrect": false,
+          "hint": "It means “he wrote”. This word has an alif after the first letter."
+        },
+        {
+          "id": "kātaba",
+          "label": "kātaba",
+          "arabic": "كَاتَبَ",
+          "romanised": "kātaba",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "kātaba"
+      ],
+      "praise": "One held vowel makes a different word.",
+      "why": "Holding the first a turns “he wrote” into “he wrote to someone”. Length carries meaning.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "كَتَبَ",
+        "romanised": "kataba",
+        "meaning": "he wrote"
+      },
+      "another": "length.qaala",
+      "opposite": "short.kataba",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "length.fii",
+      "unit": "length",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "فِي",
+      "romanised": "fī",
+      "meaning": "in",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "fī",
+          "label": "fī",
+          "arabic": "فِي",
+          "romanised": "fī",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "fi",
+          "label": "fi",
+          "arabic": "فِ",
+          "romanised": "fi",
+          "isCorrect": false,
+          "hint": "Yāʾ follows, so hold the i."
+        },
+        {
+          "id": "fā",
+          "label": "fā",
+          "arabic": "فَا",
+          "romanised": "fā",
+          "isCorrect": false,
+          "hint": "The stroke is below, so the vowel is i."
+        }
+      ],
+      "accepted": [
+        "fī"
+      ],
+      "praise": "Yāʾ holds the i.",
+      "why": "فِ is fi. The ي after it holds the vowel: fī.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "فِ",
+        "romanised": "fi",
+        "meaning": null
+      },
+      "another": "length.b.ii",
+      "opposite": "transfer.b.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.min",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "مِنْ",
+      "romanised": "min",
+      "meaning": "from",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "min",
+          "label": "min",
+          "arabic": "مِنْ",
+          "romanised": "min",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "mina",
+          "label": "mina",
+          "arabic": "مِنَ",
+          "romanised": "mina",
+          "isCorrect": false,
+          "hint": "The last letter has a circle, not a stroke. Stop on the n."
+        },
+        {
+          "id": "minu",
+          "label": "minu",
+          "arabic": "مِنُ",
+          "romanised": "minu",
+          "isCorrect": false,
+          "hint": "The circle is closed and has no tail, so it adds no u."
+        }
+      ],
+      "accepted": [
+        "min"
+      ],
+      "praise": "No vowel follows the last letter.",
+      "why": "The small circle means the sound stops on the consonant. مِنْ ends right on n.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "مِنَ",
+        "romanised": "mina",
+        "meaning": null
+      },
+      "another": "sukun.hal",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.hal",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "هَلْ",
+      "romanised": "hal",
+      "meaning": "question particle",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "hal",
+          "label": "hal",
+          "arabic": "هَلْ",
+          "romanised": "hal",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "hala",
+          "label": "hala",
+          "arabic": "هَلَ",
+          "romanised": "hala",
+          "isCorrect": false,
+          "hint": "There is no stroke on the last letter. Stop on the l."
+        },
+        {
+          "id": "hali",
+          "label": "hali",
+          "arabic": "هَلِ",
+          "romanised": "hali",
+          "isCorrect": false,
+          "hint": "Nothing sits below the last letter. Stop on the l."
+        }
+      ],
+      "accepted": [
+        "hal"
+      ],
+      "praise": "No vowel follows the last letter.",
+      "why": "The small circle means the sound stops on the consonant. هَلْ opens a yes or no question.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "هَلَ",
+        "romanised": "hala",
+        "meaning": null
+      },
+      "another": "sukun.min",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.bal",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "بَلْ",
+      "romanised": "bal",
+      "meaning": "rather, but",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "bal",
+          "label": "bal",
+          "arabic": "بَلْ",
+          "romanised": "bal",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "bala",
+          "label": "bala",
+          "arabic": "بَلَ",
+          "romanised": "bala",
+          "isCorrect": false,
+          "hint": "The last mark is a circle. Stop on the l."
+        },
+        {
+          "id": "bil",
+          "label": "bil",
+          "arabic": "بِلْ",
+          "romanised": "bil",
+          "isCorrect": false,
+          "hint": "The first stroke is above, so the vowel is a."
+        }
+      ],
+      "accepted": [
+        "bal"
+      ],
+      "praise": "No vowel follows the last letter.",
+      "why": "The small circle means the sound stops on the consonant.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "بَلَ",
+        "romanised": "bala",
+        "meaning": null
+      },
+      "another": "sukun.hal",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.an",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "عَنْ",
+      "romanised": "ʿan",
+      "meaning": "about",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "ʿan",
+          "label": "ʿan",
+          "arabic": "عَنْ",
+          "romanised": "ʿan",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "ʿana",
+          "label": "ʿana",
+          "arabic": "عَنَ",
+          "romanised": "ʿana",
+          "isCorrect": false,
+          "hint": "The last mark is a circle. Stop on the n."
+        },
+        {
+          "id": "ʿin",
+          "label": "ʿin",
+          "arabic": "عِنْ",
+          "romanised": "ʿin",
+          "isCorrect": false,
+          "hint": "The first stroke is above, so the vowel is a."
+        }
+      ],
+      "accepted": [
+        "ʿan"
+      ],
+      "praise": "No vowel follows the last letter.",
+      "why": "The small circle means the sound stops on the consonant. The first letter is ʿayn, written ʿ.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "عَنَ",
+        "romanised": "ʿana",
+        "meaning": null
+      },
+      "another": "sukun.min",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.qul",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "قُلْ",
+      "romanised": "qul",
+      "meaning": "say!",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "qul",
+          "label": "qul",
+          "arabic": "قُلْ",
+          "romanised": "qul",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "qulu",
+          "label": "qulu",
+          "arabic": "قُلُ",
+          "romanised": "qulu",
+          "isCorrect": false,
+          "hint": "The curl is on the first letter only. Stop on the l."
+        },
+        {
+          "id": "qal",
+          "label": "qal",
+          "arabic": "قَلْ",
+          "romanised": "qal",
+          "isCorrect": false,
+          "hint": "The first mark is a curl, so the vowel is u."
+        }
+      ],
+      "accepted": [
+        "qul"
+      ],
+      "praise": "No vowel follows the last letter.",
+      "why": "The small circle means the sound stops on the consonant.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "قُلُ",
+        "romanised": "qulu",
+        "meaning": null
+      },
+      "another": "sukun.hal",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.kam",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "كَمْ",
+      "romanised": "kam",
+      "meaning": "how many",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "kam",
+          "label": "kam",
+          "arabic": "كَمْ",
+          "romanised": "kam",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "kama",
+          "label": "kama",
+          "arabic": "كَمَ",
+          "romanised": "kama",
+          "isCorrect": false,
+          "hint": "The last mark is a circle. Stop on the m."
+        },
+        {
+          "id": "kum",
+          "label": "kum",
+          "arabic": "كُمْ",
+          "romanised": "kum",
+          "isCorrect": false,
+          "hint": "The first mark is a straight stroke, so the vowel is a."
+        }
+      ],
+      "accepted": [
+        "kam"
+      ],
+      "praise": "No vowel follows the last letter.",
+      "why": "The small circle means the sound stops on the consonant.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "كَمَ",
+        "romanised": "kama",
+        "meaning": null
+      },
+      "another": "sukun.lam",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.lam",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "لَمْ",
+      "romanised": "lam",
+      "meaning": "did not",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "lam",
+          "label": "lam",
+          "arabic": "لَمْ",
+          "romanised": "lam",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "lama",
+          "label": "lama",
+          "arabic": "لَمَ",
+          "romanised": "lama",
+          "isCorrect": false,
+          "hint": "The last mark is a circle. Stop on the m."
+        },
+        {
+          "id": "lim",
+          "label": "lim",
+          "arabic": "لِمْ",
+          "romanised": "lim",
+          "isCorrect": false,
+          "hint": "The first stroke is above, so the vowel is a."
+        }
+      ],
+      "accepted": [
+        "lam"
+      ],
+      "praise": "No vowel follows the last letter.",
+      "why": "The small circle means the sound stops on the consonant. It comes before a verb.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "لَمَ",
+        "romanised": "lama",
+        "meaning": null
+      },
+      "another": "sukun.kam",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.maa",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "مَعَ",
+      "romanised": "maʿa",
+      "meaning": "with",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "maʿ",
+          "label": "maʿ",
+          "arabic": "مَعْ",
+          "romanised": "maʿ",
+          "isCorrect": false,
+          "hint": "There is a stroke on the last letter, so a vowel follows it."
+        },
+        {
+          "id": "maʿa",
+          "label": "maʿa",
+          "arabic": "مَعَ",
+          "romanised": "maʿa",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "maʿa"
+      ],
+      "praise": "No circle here. The last letter keeps its a.",
+      "why": "A stroke adds a vowel. A circle removes it. This word ends with a stroke.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "مَعْ",
+        "romanised": "maʿ",
+        "meaning": null
+      },
+      "another": "short.kataba",
+      "opposite": "sukun.min",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.build.min",
+      "unit": "sukun",
+      "kind": "edit",
+      "prompt": "Finish the word min, “from”.",
+      "base": "مِن",
+      "arabic": "مِنْ",
+      "romanised": "min",
+      "meaning": "from",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "sukun",
+          "label": "Add the circle",
+          "arabic": "مِنْ",
+          "romanised": "min",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "fathah",
+          "label": "Add a stroke above",
+          "arabic": "مِنَ",
+          "romanised": "mina",
+          "isCorrect": false,
+          "hint": "The stroke adds an a. The word should stop on n."
+        }
+      ],
+      "accepted": [],
+      "praise": "The circle closes the word on n.",
+      "why": "The small circle means the sound stops on the consonant.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "مِنَ",
+        "romanised": "mina",
+        "meaning": null
+      },
+      "another": "sukun.hal",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.choose.hal",
+      "unit": "sukun",
+      "kind": "choose",
+      "prompt": "Which one is hal?",
+      "base": null,
+      "arabic": "هَلْ",
+      "romanised": "hal",
+      "meaning": "question particle",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "hala",
+          "label": "هَلَ",
+          "arabic": "هَلَ",
+          "romanised": "hala",
+          "isCorrect": false,
+          "hint": "A stroke adds a vowel at the end."
+        },
+        {
+          "id": "hal",
+          "label": "هَلْ",
+          "arabic": "هَلْ",
+          "romanised": "hal",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "halu",
+          "label": "هَلُ",
+          "arabic": "هَلُ",
+          "romanised": "halu",
+          "isCorrect": false,
+          "hint": "The curl adds u."
+        }
+      ],
+      "accepted": [],
+      "praise": "The circle stops the sound on l.",
+      "why": "The small circle means the sound stops on the consonant.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "هَلَ",
+        "romanised": "hala",
+        "meaning": null
+      },
+      "another": "sukun.bal",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sukun.anta",
+      "unit": "sukun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "أَنْتَ",
+      "romanised": "anta",
+      "meaning": "you, to a man",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "anta",
+          "label": "anta",
+          "arabic": "أَنْتَ",
+          "romanised": "anta",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "anti",
+          "label": "anti",
+          "arabic": "أَنْتِ",
+          "romanised": "anti",
+          "isCorrect": false,
+          "hint": "It means “you”, to a woman. Here the last stroke is above."
+        },
+        {
+          "id": "anata",
+          "label": "anata",
+          "arabic": null,
+          "romanised": "anata",
+          "isCorrect": false,
+          "hint": "The n has a circle, so no vowel follows it."
+        }
+      ],
+      "accepted": [
+        "anta"
+      ],
+      "praise": "The circle sits in the middle: an, then ta.",
+      "why": "Sukūn can close a syllable inside a word too. The n runs straight into the t.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "أَنْتِ",
+        "romanised": "anti",
+        "meaning": "you, to a woman"
+      },
+      "another": "sukun.min",
+      "opposite": "sukun.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.s.a",
+      "unit": "shaddah",
+      "kind": "read",
+      "prompt": "Read this fragment.",
+      "base": null,
+      "arabic": "سَّ",
+      "romanised": "ssa",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sa",
+          "label": "sa",
+          "arabic": "سَ",
+          "romanised": "sa",
+          "isCorrect": false,
+          "hint": "The mark like a small w holds the s."
+        },
+        {
+          "id": "ssa",
+          "label": "ssa",
+          "arabic": "سَّ",
+          "romanised": "ssa",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "ssā",
+          "label": "ssā",
+          "arabic": "سَّا",
+          "romanised": "ssā",
+          "isCorrect": false,
+          "hint": "The s is held, but there is no alif, so the vowel stays short."
+        }
+      ],
+      "accepted": [
+        "ssa"
+      ],
+      "praise": "The s is held. The a stays short.",
+      "why": "The small w-shaped mark holds the consonant. It is called shaddah. The stroke above it is still a short a.",
+      "leadIn": "Try a held consonant",
+      "contrast": {
+        "arabic": "سَ",
+        "romanised": "sa",
+        "meaning": null
+      },
+      "another": "double.s.i",
+      "opposite": "length.s.aa.read",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "both.s.a",
+      "unit": "shaddah",
+      "kind": "edit",
+      "prompt": "Build ssā from this.",
+      "base": "سَ",
+      "arabic": "سَّا",
+      "romanised": "ssā",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "alif",
+          "label": "Add alif",
+          "arabic": "سَا",
+          "romanised": "sā",
+          "isCorrect": false,
+          "hint": "That holds the vowel. The s needs holding too."
+        },
+        {
+          "id": "shaddah",
+          "label": "Double the s",
+          "arabic": "سَّ",
+          "romanised": "ssa",
+          "isCorrect": false,
+          "hint": "That holds the s. The vowel needs holding too."
+        },
+        {
+          "id": "both",
+          "label": "Add both",
+          "arabic": "سَّا",
+          "romanised": "ssā",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "Held s, then held a. They work separately.",
+      "why": "Shaddah holds the consonant. Alif holds the vowel. You can use one, the other, or both.",
+      "leadIn": "Put them together",
+      "contrast": {
+        "arabic": "سَّ",
+        "romanised": "ssa",
+        "meaning": null
+      },
+      "another": "double.s.aa",
+      "opposite": "short.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.s.aa",
+      "unit": "shaddah",
+      "kind": "read",
+      "prompt": "Read this fragment.",
+      "base": null,
+      "arabic": "سَّا",
+      "romanised": "ssā",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ssa",
+          "label": "ssa",
+          "arabic": "سَّ",
+          "romanised": "ssa",
+          "isCorrect": false,
+          "hint": "Alif follows, so the vowel is held too."
+        },
+        {
+          "id": "sā",
+          "label": "sā",
+          "arabic": "سَا",
+          "romanised": "sā",
+          "isCorrect": false,
+          "hint": "Shaddah is here, so the s is held too."
+        },
+        {
+          "id": "ssā",
+          "label": "ssā",
+          "arabic": "سَّا",
+          "romanised": "ssā",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "ssā"
+      ],
+      "praise": "Both are held: the s and the a.",
+      "why": "Look for two separate things: shaddah above the letter and alif after it.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سَا",
+        "romanised": "sā",
+        "meaning": null
+      },
+      "another": "double.ummii",
+      "opposite": "double.s.a",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.s.i",
+      "unit": "shaddah",
+      "kind": "read",
+      "prompt": "Read this fragment.",
+      "base": null,
+      "arabic": "سِّ",
+      "romanised": "ssi",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "si",
+          "label": "si",
+          "arabic": "سِ",
+          "romanised": "si",
+          "isCorrect": false,
+          "hint": "Shaddah is here, so hold the s."
+        },
+        {
+          "id": "ssi",
+          "label": "ssi",
+          "arabic": "سِّ",
+          "romanised": "ssi",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "sī",
+          "label": "sī",
+          "arabic": "سِي",
+          "romanised": "sī",
+          "isCorrect": false,
+          "hint": "There is no yāʾ, so the vowel stays short."
+        }
+      ],
+      "accepted": [
+        "ssi"
+      ],
+      "praise": "Held s, short i.",
+      "why": "With shaddah, many fonts draw kasrah just under the shaddah instead of under the letter. It still means i.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "سِ",
+        "romanised": "si",
+        "meaning": null
+      },
+      "another": "double.s.a",
+      "opposite": "length.s.i",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.b.a",
+      "unit": "shaddah",
+      "kind": "edit",
+      "prompt": "Make bba from this.",
+      "base": "بَ",
+      "arabic": "بَّ",
+      "romanised": "bba",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "shaddah",
+          "label": "Double the b",
+          "arabic": "بَّ",
+          "romanised": "bba",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "alif",
+          "label": "Add alif",
+          "arabic": "بَا",
+          "romanised": "bā",
+          "isCorrect": false,
+          "hint": "That holds the vowel: bā. Here the b should be held."
+        }
+      ],
+      "accepted": [],
+      "praise": "Shaddah holds the b.",
+      "why": "The small w-shaped mark holds the consonant. For b, the lips stay closed a moment longer.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "بَا",
+        "romanised": "bā",
+        "meaning": null
+      },
+      "another": "double.s.a",
+      "opposite": "length.b.aa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.m.a",
+      "unit": "shaddah",
+      "kind": "choose",
+      "prompt": "Which one is mma?",
+      "base": null,
+      "arabic": "مَّ",
+      "romanised": "mma",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "ma",
+          "label": "مَ",
+          "arabic": "مَ",
+          "romanised": "ma",
+          "isCorrect": false,
+          "hint": "Nothing holds the m."
+        },
+        {
+          "id": "maa",
+          "label": "مَا",
+          "arabic": "مَا",
+          "romanised": "mā",
+          "isCorrect": false,
+          "hint": "The vowel is held, not the m."
+        },
+        {
+          "id": "mma",
+          "label": "مَّ",
+          "arabic": "مَّ",
+          "romanised": "mma",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "Shaddah holds the m.",
+      "why": "The small w-shaped mark holds the consonant.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "مَا",
+        "romanised": "mā",
+        "meaning": null
+      },
+      "another": "double.thumma",
+      "opposite": "length.s.aa.read",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.darrasa",
+      "unit": "shaddah",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "دَرَّسَ",
+      "romanised": "darrasa",
+      "meaning": "he taught",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "darasa",
+          "label": "darasa",
+          "arabic": "دَرَسَ",
+          "romanised": "darasa",
+          "isCorrect": false,
+          "hint": "It means “he studied”. Shaddah sits on the r here."
+        },
+        {
+          "id": "darrasa",
+          "label": "darrasa",
+          "arabic": "دَرَّسَ",
+          "romanised": "darrasa",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "daarasa",
+          "label": "dārasa",
+          "arabic": null,
+          "romanised": "dārasa",
+          "isCorrect": false,
+          "hint": "There is no alif. The r is held, not the vowel."
+        }
+      ],
+      "accepted": [
+        "darrasa"
+      ],
+      "praise": "The held r turns “he studied” into “he taught”.",
+      "why": "Say dar, then ra, then sa. The r closes the first part and opens the next.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "دَرَسَ",
+        "romanised": "darasa",
+        "meaning": "he studied"
+      },
+      "another": "double.allama",
+      "opposite": "double.darasa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.darasa",
+      "unit": "shaddah",
+      "kind": "choose",
+      "prompt": "Which word is darasa, “he studied”?",
+      "base": null,
+      "arabic": "دَرَسَ",
+      "romanised": "darasa",
+      "meaning": "he studied",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "darrasa",
+          "label": "دَرَّسَ",
+          "arabic": "دَرَّسَ",
+          "romanised": "darrasa",
+          "isCorrect": false,
+          "hint": "It means “he taught”. Shaddah holds the r."
+        },
+        {
+          "id": "darasa",
+          "label": "دَرَسَ",
+          "arabic": "دَرَسَ",
+          "romanised": "darasa",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "No shaddah, so each consonant is short.",
+      "why": "The only difference between these two words is the shaddah on ر.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "دَرَّسَ",
+        "romanised": "darrasa",
+        "meaning": "he taught"
+      },
+      "another": "short.kataba",
+      "opposite": "double.darrasa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.allama",
+      "unit": "shaddah",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "عَلَّمَ",
+      "romanised": "ʿallama",
+      "meaning": "he taught",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "ʿallama",
+          "label": "ʿallama",
+          "arabic": "عَلَّمَ",
+          "romanised": "ʿallama",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "ʿalima",
+          "label": "ʿalima",
+          "arabic": "عَلِمَ",
+          "romanised": "ʿalima",
+          "isCorrect": false,
+          "hint": "It means “he knew”. This one has shaddah on the l."
+        },
+        {
+          "id": "aalama",
+          "label": "ʿālama",
+          "arabic": null,
+          "romanised": "ʿālama",
+          "isCorrect": false,
+          "hint": "There is no alif after ʿayn. The l is held."
+        }
+      ],
+      "accepted": [
+        "ʿallama"
+      ],
+      "praise": "The held l turns “he knew” into “he taught”.",
+      "why": "Say ʿal, then la, then ma.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "عَلِمَ",
+        "romanised": "ʿalima",
+        "meaning": "he knew"
+      },
+      "another": "double.darrasa",
+      "opposite": "double.darasa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.kassara",
+      "unit": "shaddah",
+      "kind": "choose",
+      "prompt": "Which word is kassara, “he smashed”?",
+      "base": null,
+      "arabic": "كَسَّرَ",
+      "romanised": "kassara",
+      "meaning": "he smashed",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "kassara",
+          "label": "كَسَّرَ",
+          "arabic": "كَسَّرَ",
+          "romanised": "kassara",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "kasara",
+          "label": "كَسَرَ",
+          "arabic": "كَسَرَ",
+          "romanised": "kasara",
+          "isCorrect": false,
+          "hint": "It means “he broke”. The s is not held."
+        }
+      ],
+      "accepted": [],
+      "praise": "The held s makes the action stronger.",
+      "why": "Shaddah on the middle letter often makes a verb stronger or repeated.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "كَسَرَ",
+        "romanised": "kasara",
+        "meaning": "he broke"
+      },
+      "another": "double.darrasa",
+      "opposite": "double.darasa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.thumma",
+      "unit": "shaddah",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "ثُمَّ",
+      "romanised": "thumma",
+      "meaning": "then",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "thuma",
+          "label": "thuma",
+          "arabic": null,
+          "romanised": "thuma",
+          "isCorrect": false,
+          "hint": "Shaddah is on the m, so hold it."
+        },
+        {
+          "id": "thumma",
+          "label": "thumma",
+          "arabic": "ثُمَّ",
+          "romanised": "thumma",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "thumaa",
+          "label": "thumā",
+          "arabic": null,
+          "romanised": "thumā",
+          "isCorrect": false,
+          "hint": "There is no alif at the end. The m is held."
+        }
+      ],
+      "accepted": [
+        "thumma"
+      ],
+      "praise": "Held m, short a.",
+      "why": "ثُ is thu. Then the m is held before its a: thumma.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "double.m.a",
+      "opposite": "double.darasa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "double.ummii",
+      "unit": "shaddah",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "أُمِّي",
+      "romanised": "ummī",
+      "meaning": "my mother",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "umii",
+          "label": "umī",
+          "arabic": null,
+          "romanised": "umī",
+          "isCorrect": false,
+          "hint": "Shaddah is on the m, so hold it."
+        },
+        {
+          "id": "ummī",
+          "label": "ummī",
+          "arabic": "أُمِّي",
+          "romanised": "ummī",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "ummi",
+          "label": "ummi",
+          "arabic": null,
+          "romanised": "ummi",
+          "isCorrect": false,
+          "hint": "Yāʾ is at the end, so hold the i too."
+        }
+      ],
+      "accepted": [
+        "ummī"
+      ],
+      "praise": "The m is held, then the i.",
+      "why": "Two separate things again: shaddah on م and yāʾ after it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "double.s.aa",
+      "opposite": "double.thumma",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.shams",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الشَّمْسُ",
+      "romanised": "ash-shamsu",
+      "meaning": "the sun",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-shamsu",
+          "arabic": null,
+          "romanised": "al-shamsu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the sh instead."
+        },
+        {
+          "id": "ash-shamsu",
+          "label": "ash-shamsu",
+          "arabic": "الشَّمْسُ",
+          "romanised": "ash-shamsu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "short",
+          "label": "ash-shāmsu",
+          "arabic": null,
+          "romanised": "ash-shāmsu",
+          "isCorrect": false,
+          "hint": "There is no alif after the sh, so the a stays short."
+        }
+      ],
+      "accepted": [
+        "ash-shamsu"
+      ],
+      "praise": "The l disappears into a held sh.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.salaam",
+      "opposite": "moon.qamar",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.salaam",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "السَّلَامُ",
+      "romanised": "as-salāmu",
+      "meaning": "peace",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-salāmu",
+          "arabic": null,
+          "romanised": "al-salāmu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the s instead."
+        },
+        {
+          "id": "as-salāmu",
+          "label": "as-salāmu",
+          "arabic": "السَّلَامُ",
+          "romanised": "as-salāmu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "short",
+          "label": "as-salamu",
+          "arabic": null,
+          "romanised": "as-salamu",
+          "isCorrect": false,
+          "hint": "Alif follows the lām, so hold that a."
+        }
+      ],
+      "accepted": [
+        "as-salāmu"
+      ],
+      "praise": "The l disappears into a held s.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.nuur",
+      "opposite": "moon.bayt",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.nuur",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "النُّورُ",
+      "romanised": "an-nūru",
+      "meaning": "the light",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-nūru",
+          "arabic": null,
+          "romanised": "al-nūru",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the n instead."
+        },
+        {
+          "id": "an-nūru",
+          "label": "an-nūru",
+          "arabic": "النُّورُ",
+          "romanised": "an-nūru",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "short",
+          "label": "an-nuru",
+          "arabic": null,
+          "romanised": "an-nuru",
+          "isCorrect": false,
+          "hint": "Wāw follows, so hold the u."
+        }
+      ],
+      "accepted": [
+        "an-nūru"
+      ],
+      "praise": "The l disappears into a held n.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.rajul",
+      "opposite": "moon.qamar",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.rajul",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الرَّجُلُ",
+      "romanised": "ar-rajulu",
+      "meaning": "the man",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-rajulu",
+          "arabic": null,
+          "romanised": "al-rajulu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the r instead."
+        },
+        {
+          "id": "ar-rajulu",
+          "label": "ar-rajulu",
+          "arabic": "الرَّجُلُ",
+          "romanised": "ar-rajulu",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "ar-rajulu"
+      ],
+      "praise": "The l disappears into a held r.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.dars",
+      "opposite": "moon.walad",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.dars",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الدَّرْسُ",
+      "romanised": "ad-darsu",
+      "meaning": "the lesson",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-darsu",
+          "arabic": null,
+          "romanised": "al-darsu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the d instead."
+        },
+        {
+          "id": "ad-darsu",
+          "label": "ad-darsu",
+          "arabic": "الدَّرْسُ",
+          "romanised": "ad-darsu",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "ad-darsu"
+      ],
+      "praise": "The l disappears into a held d.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.shams",
+      "opposite": "moon.kitaab",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.tuffaah",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "التُّفَّاحُ",
+      "romanised": "at-tuffāḥu",
+      "meaning": "the apples",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-tuffāḥu",
+          "arabic": null,
+          "romanised": "al-tuffāḥu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the t instead."
+        },
+        {
+          "id": "at-tuffāḥu",
+          "label": "at-tuffāḥu",
+          "arabic": "التُّفَّاحُ",
+          "romanised": "at-tuffāḥu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "short",
+          "label": "at-tufāḥu",
+          "arabic": null,
+          "romanised": "at-tufāḥu",
+          "isCorrect": false,
+          "hint": "The f has a shaddah as well, so hold it."
+        }
+      ],
+      "accepted": [
+        "at-tuffāḥu",
+        "at-tuffāhu"
+      ],
+      "praise": "The l disappears into a held t.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.zayt",
+      "opposite": "moon.maa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.taalib",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الطَّالِبُ",
+      "romanised": "aṭ-ṭālibu",
+      "meaning": "the student",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-ṭālibu",
+          "arabic": null,
+          "romanised": "al-ṭālibu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the ṭ instead."
+        },
+        {
+          "id": "aṭ-ṭālibu",
+          "label": "aṭ-ṭālibu",
+          "arabic": "الطَّالِبُ",
+          "romanised": "aṭ-ṭālibu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "short",
+          "label": "aṭ-ṭalibu",
+          "arabic": null,
+          "romanised": "aṭ-ṭalibu",
+          "isCorrect": false,
+          "hint": "Alif follows the first letter, so hold that a."
+        }
+      ],
+      "accepted": [
+        "aṭ-ṭālibu",
+        "at-tālibu"
+      ],
+      "praise": "The l disappears into a held ṭ.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.rajul",
+      "opposite": "moon.walad",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.sabaah",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الصَّبَاحُ",
+      "romanised": "aṣ-ṣabāḥu",
+      "meaning": "the morning",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-ṣabāḥu",
+          "arabic": null,
+          "romanised": "al-ṣabāḥu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the ṣ instead."
+        },
+        {
+          "id": "aṣ-ṣabāḥu",
+          "label": "aṣ-ṣabāḥu",
+          "arabic": "الصَّبَاحُ",
+          "romanised": "aṣ-ṣabāḥu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "short",
+          "label": "aṣ-ṣabaḥu",
+          "arabic": null,
+          "romanised": "aṣ-ṣabaḥu",
+          "isCorrect": false,
+          "hint": "Alif follows the b, so hold that a."
+        }
+      ],
+      "accepted": [
+        "aṣ-ṣabāḥu",
+        "as-sabāhu"
+      ],
+      "praise": "The l disappears into a held ṣ.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.salaam",
+      "opposite": "moon.qamar",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.zayt",
+      "unit": "sun",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الزَّيْتُ",
+      "romanised": "az-zaytu",
+      "meaning": "the oil",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "al-zaytu",
+          "arabic": null,
+          "romanised": "al-zaytu",
+          "isCorrect": false,
+          "hint": "The lām is written but silent here. Hold the z instead."
+        },
+        {
+          "id": "az-zaytu",
+          "label": "az-zaytu",
+          "arabic": "الزَّيْتُ",
+          "romanised": "az-zaytu",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "az-zaytu"
+      ],
+      "praise": "The l disappears into a held z.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead. Shaddah on that letter shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.dars",
+      "opposite": "moon.bayt",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.letter.shiin",
+      "unit": "sun",
+      "kind": "concept",
+      "prompt": "Is shīn a sun letter or a moon letter?",
+      "base": null,
+      "arabic": "ش",
+      "romanised": "shīn",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sun",
+          "label": "Sun letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "moon",
+          "label": "Moon letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "Try it after al-. The l gives way, so it is a sun letter."
+        }
+      ],
+      "accepted": [],
+      "praise": "Like in ash-shamsu, the sun.",
+      "why": "Sun letters are said near the front of the mouth, close to where l is said, so the l blends into them.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.shams",
+      "opposite": "moon.letter.qaaf",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.letter.nuun",
+      "unit": "sun",
+      "kind": "concept",
+      "prompt": "Is nūn a sun letter or a moon letter?",
+      "base": null,
+      "arabic": "ن",
+      "romanised": "nūn",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sun",
+          "label": "Sun letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "moon",
+          "label": "Moon letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "Try it after al-. The l gives way, so it is a sun letter."
+        }
+      ],
+      "accepted": [],
+      "praise": "Like in an-nūru, the light.",
+      "why": "n and l are said in almost the same place, so the l gives way.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.nuur",
+      "opposite": "moon.letter.baa",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "sun.silent",
+      "unit": "sun",
+      "kind": "concept",
+      "prompt": "Which letter is written but not said?",
+      "base": null,
+      "arabic": "الشَّمْسُ",
+      "romanised": "ash-shamsu",
+      "meaning": "the sun",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "lam",
+          "label": "ل  lām",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "shin",
+          "label": "ش  shīn",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "You do hear sh. It is even held."
+        },
+        {
+          "id": "mim",
+          "label": "م  mīm",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "You do hear m, before the s."
+        }
+      ],
+      "accepted": [],
+      "praise": "The lām stays on the page but not in the sound.",
+      "why": "The first letter after al- is a sun letter. The l is written but not said, and the next consonant is held instead.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "sun.salaam",
+      "opposite": "moon.keeps",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.qamar",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْقَمَرُ",
+      "romanised": "al-qamaru",
+      "meaning": "the moon",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-qamaru",
+          "label": "al-qamaru",
+          "arabic": "الْقَمَرُ",
+          "romanised": "al-qamaru",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "aq-qamaru",
+          "arabic": null,
+          "romanised": "aq-qamaru",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal q."
+        },
+        {
+          "id": "short",
+          "label": "al-qāmaru",
+          "arabic": null,
+          "romanised": "al-qāmaru",
+          "isCorrect": false,
+          "hint": "There is no alif after the q, so the a stays short."
+        }
+      ],
+      "accepted": [
+        "al-qamaru"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.bayt",
+      "opposite": "sun.shams",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.bayt",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْبَيْتُ",
+      "romanised": "al-baytu",
+      "meaning": "the house",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-baytu",
+          "label": "al-baytu",
+          "arabic": "الْبَيْتُ",
+          "romanised": "al-baytu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "ab-baytu",
+          "arabic": null,
+          "romanised": "ab-baytu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal b."
+        }
+      ],
+      "accepted": [
+        "al-baytu"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.baab",
+      "opposite": "sun.zayt",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.kitaab",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْكِتَابُ",
+      "romanised": "al-kitābu",
+      "meaning": "the book",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-kitābu",
+          "label": "al-kitābu",
+          "arabic": "الْكِتَابُ",
+          "romanised": "al-kitābu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "ak-kitābu",
+          "arabic": null,
+          "romanised": "ak-kitābu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal k."
+        },
+        {
+          "id": "short",
+          "label": "al-kitabu",
+          "arabic": null,
+          "romanised": "al-kitabu",
+          "isCorrect": false,
+          "hint": "Alif follows the t, so hold that a."
+        }
+      ],
+      "accepted": [
+        "al-kitābu"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.baab",
+      "opposite": "sun.dars",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.baab",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْبَابُ",
+      "romanised": "al-bābu",
+      "meaning": "the door",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-bābu",
+          "label": "al-bābu",
+          "arabic": "الْبَابُ",
+          "romanised": "al-bābu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "ab-bābu",
+          "arabic": null,
+          "romanised": "ab-bābu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal b."
+        },
+        {
+          "id": "short",
+          "label": "al-babu",
+          "arabic": null,
+          "romanised": "al-babu",
+          "isCorrect": false,
+          "hint": "Alif follows the first b, so hold that a."
+        }
+      ],
+      "accepted": [
+        "al-bābu"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.bayt",
+      "opposite": "sun.nuur",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.maa",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْمَاءُ",
+      "romanised": "al-māʾu",
+      "meaning": "the water",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-māʾu",
+          "label": "al-māʾu",
+          "arabic": "الْمَاءُ",
+          "romanised": "al-māʾu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "am-māʾu",
+          "arabic": null,
+          "romanised": "am-māʾu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal m."
+        }
+      ],
+      "accepted": [
+        "al-māʾu",
+        "al-mā'u"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.madrasa",
+      "opposite": "sun.zayt",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.walad",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْوَلَدُ",
+      "romanised": "al-waladu",
+      "meaning": "the boy",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-waladu",
+          "label": "al-waladu",
+          "arabic": "الْوَلَدُ",
+          "romanised": "al-waladu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "aw-waladu",
+          "arabic": null,
+          "romanised": "aw-waladu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal w."
+        }
+      ],
+      "accepted": [
+        "al-waladu"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.jamal",
+      "opposite": "sun.rajul",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.madrasa",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْمَدْرَسَةُ",
+      "romanised": "al-madrasatu",
+      "meaning": "the school",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-madrasatu",
+          "label": "al-madrasatu",
+          "arabic": "الْمَدْرَسَةُ",
+          "romanised": "al-madrasatu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "am-madrasatu",
+          "arabic": null,
+          "romanised": "am-madrasatu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal m."
+        }
+      ],
+      "accepted": [
+        "al-madrasatu"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.maa",
+      "opposite": "sun.taalib",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.fiil",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْفِيلُ",
+      "romanised": "al-fīlu",
+      "meaning": "the elephant",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-fīlu",
+          "label": "al-fīlu",
+          "arabic": "الْفِيلُ",
+          "romanised": "al-fīlu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "af-fīlu",
+          "arabic": null,
+          "romanised": "af-fīlu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal f."
+        },
+        {
+          "id": "short",
+          "label": "al-filu",
+          "arabic": null,
+          "romanised": "al-filu",
+          "isCorrect": false,
+          "hint": "Yāʾ follows, so hold the i."
+        }
+      ],
+      "accepted": [
+        "al-fīlu"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.jamal",
+      "opposite": "sun.nuur",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.jamal",
+      "unit": "moon",
+      "kind": "read",
+      "prompt": "How does this word read?",
+      "base": null,
+      "arabic": "الْجَمَلُ",
+      "romanised": "al-jamalu",
+      "meaning": "the camel",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al-jamalu",
+          "label": "al-jamalu",
+          "arabic": "الْجَمَلُ",
+          "romanised": "al-jamalu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "aj-jamalu",
+          "arabic": null,
+          "romanised": "aj-jamalu",
+          "isCorrect": false,
+          "hint": "Only sun letters do that. Here you say the l, then a normal j."
+        }
+      ],
+      "accepted": [
+        "al-jamalu"
+      ],
+      "praise": "The l keeps its sound.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.fiil",
+      "opposite": "sun.shams",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.letter.qaaf",
+      "unit": "moon",
+      "kind": "concept",
+      "prompt": "Is qāf a sun letter or a moon letter?",
+      "base": null,
+      "arabic": "ق",
+      "romanised": "qāf",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sun",
+          "label": "Sun letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "Try it after al-. The l stays clear, so it is a moon letter."
+        },
+        {
+          "id": "moon",
+          "label": "Moon letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "Like in al-qamaru, the moon.",
+      "why": "q is said at the back of the mouth, far from l, so both sounds stay clear.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.qamar",
+      "opposite": "sun.letter.shiin",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.letter.baa",
+      "unit": "moon",
+      "kind": "concept",
+      "prompt": "Is bāʾ a sun letter or a moon letter?",
+      "base": null,
+      "arabic": "ب",
+      "romanised": "bāʾ",
+      "meaning": null,
+      "isFragment": true,
+      "choices": [
+        {
+          "id": "sun",
+          "label": "Sun letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "Try it after al-. The l stays clear, so it is a moon letter."
+        },
+        {
+          "id": "moon",
+          "label": "Moon letter",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "Like in al-baytu, the house.",
+      "why": "b is said with the lips, away from l, so both sounds stay clear.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "moon.bayt",
+      "opposite": "sun.letter.nuun",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "moon.keeps",
+      "unit": "moon",
+      "kind": "choose",
+      "prompt": "In which word do you hear the l of al-?",
+      "base": null,
+      "arabic": "الْقَمَرُ",
+      "romanised": "al-qamaru",
+      "meaning": "the moon",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "sun",
+          "label": "الشَّمْسُ",
+          "arabic": "الشَّمْسُ",
+          "romanised": "ash-shamsu",
+          "isCorrect": false,
+          "hint": "The l gives way to sh."
+        },
+        {
+          "id": "moon",
+          "label": "الْقَمَرُ",
+          "arabic": "الْقَمَرُ",
+          "romanised": "al-qamaru",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [],
+      "praise": "al-qamaru keeps its l.",
+      "why": "The first letter after al- is a moon letter, so the l keeps its sound. The circle on the lām shows it.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "الشَّمْسُ",
+        "romanised": "ash-shamsu",
+        "meaning": "the sun"
+      },
+      "another": "moon.bayt",
+      "opposite": "sun.silent",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.salaam",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "السَّلَامُ عَلَيْكُمْ",
+      "romanised": "as-salāmu ʿalaykum",
+      "meaning": "peace be upon you",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "right",
+          "label": "as-salāmu ʿalaykum",
+          "arabic": "السَّلَامُ عَلَيْكُمْ",
+          "romanised": "as-salāmu ʿalaykum",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "al",
+          "label": "al-salāmu ʿalaykum",
+          "arabic": null,
+          "romanised": "al-salāmu ʿalaykum",
+          "isCorrect": false,
+          "hint": "س is a sun letter. The l gives way and the s is held."
+        },
+        {
+          "id": "short",
+          "label": "as-salamu ʿalaykum",
+          "arabic": null,
+          "romanised": "as-salamu ʿalaykum",
+          "isCorrect": false,
+          "hint": "Alif follows the lām, so hold that a."
+        }
+      ],
+      "accepted": [
+        "as-salāmu ʿalaykum"
+      ],
+      "praise": "A held s, then a held ā, then a clean stop on m.",
+      "why": "The a at the start belongs to al-, the article. Hold the s, and a moment later hold the ā.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.reply",
+      "opposite": "moon.qamar",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.reply",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "وَعَلَيْكُمُ السَّلَامُ",
+      "romanised": "wa-ʿalaykumu s-salāmu",
+      "meaning": "and peace be upon you",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "wa-ʿalaykumu al-salāmu",
+          "arabic": null,
+          "romanised": "wa-ʿalaykumu al-salāmu",
+          "isCorrect": false,
+          "hint": "The s is a sun letter, so the l is not said."
+        },
+        {
+          "id": "right",
+          "label": "wa-ʿalaykumu s-salāmu",
+          "arabic": "وَعَلَيْكُمُ السَّلَامُ",
+          "romanised": "wa-ʿalaykumu s-salāmu",
+          "isCorrect": true,
+          "hint": null
+        }
+      ],
+      "accepted": [
+        "wa-ʿalaykumu s-salāmu"
+      ],
+      "praise": "The u carries straight into the held s.",
+      "why": "Inside a sentence the a of al- drops away. The word before runs into the held s.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.salaam",
+      "opposite": "phrase.khayr",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.firstheld",
+      "unit": "transfer",
+      "kind": "concept",
+      "prompt": "Which sound is held first?",
+      "base": null,
+      "arabic": "السَّلَامُ",
+      "romanised": "as-salāmu",
+      "meaning": "peace",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "s",
+          "label": "s",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "aa",
+          "label": "ā",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "That one is held too, but it comes later."
+        },
+        {
+          "id": "m",
+          "label": "m",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "The m is short here."
+        }
+      ],
+      "accepted": [],
+      "praise": "The s comes first, held by shaddah.",
+      "why": "Read right to left: al- gives way, then س with its shaddah, then ā.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.salaam",
+      "opposite": "phrase.secondheld",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.secondheld",
+      "unit": "transfer",
+      "kind": "concept",
+      "prompt": "After the held s, which sound is held?",
+      "base": null,
+      "arabic": "السَّلَامُ",
+      "romanised": "as-salāmu",
+      "meaning": "peace",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "a",
+          "label": "the a after s",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "That a is short. No alif follows it directly."
+        },
+        {
+          "id": "aa",
+          "label": "the ā after l",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "u",
+          "label": "the u at the end",
+          "arabic": null,
+          "romanised": null,
+          "isCorrect": false,
+          "hint": "The last u is short. No wāw follows it."
+        }
+      ],
+      "accepted": [],
+      "praise": "Alif after the lām holds that ā.",
+      "why": "One held consonant and one held vowel, in the same word, for different reasons.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.salaam",
+      "opposite": "phrase.firstheld",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.khayr",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "صَبَاحُ الْخَيْرِ",
+      "romanised": "ṣabāḥu l-khayri",
+      "meaning": "good morning",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "right",
+          "label": "ṣabāḥu l-khayri",
+          "arabic": "صَبَاحُ الْخَيْرِ",
+          "romanised": "ṣabāḥu l-khayri",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "held",
+          "label": "ṣabāḥu kh-khayri",
+          "arabic": null,
+          "romanised": "ṣabāḥu kh-khayri",
+          "isCorrect": false,
+          "hint": "خ is a moon letter, so you say the l."
+        },
+        {
+          "id": "short",
+          "label": "ṣabaḥu l-khayri",
+          "arabic": null,
+          "romanised": "ṣabaḥu l-khayri",
+          "isCorrect": false,
+          "hint": "Alif follows the b, so hold that a."
+        }
+      ],
+      "accepted": [
+        "ṣabāḥu l-khayri",
+        "sabāhu l-khayri"
+      ],
+      "praise": "Moon letter, so the l is heard.",
+      "why": "Word for word it is “morning of goodness”. The a of al- drops after a vowel, but the l stays.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.nuur",
+      "opposite": "phrase.nuur",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.nuur",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "صَبَاحُ النُّورِ",
+      "romanised": "ṣabāḥu n-nūri",
+      "meaning": "good morning, in reply",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "al",
+          "label": "ṣabāḥu l-nūri",
+          "arabic": null,
+          "romanised": "ṣabāḥu l-nūri",
+          "isCorrect": false,
+          "hint": "ن is a sun letter. The l gives way and the n is held."
+        },
+        {
+          "id": "right",
+          "label": "ṣabāḥu n-nūri",
+          "arabic": "صَبَاحُ النُّورِ",
+          "romanised": "ṣabāḥu n-nūri",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "short",
+          "label": "ṣabāḥu n-nuri",
+          "arabic": null,
+          "romanised": "ṣabāḥu n-nuri",
+          "isCorrect": false,
+          "hint": "Wāw follows, so hold the u."
+        }
+      ],
+      "accepted": [
+        "ṣabāḥu n-nūri",
+        "sabāhu n-nūri"
+      ],
+      "praise": "Sun letter, so the n is held.",
+      "why": "This is the usual reply to صَبَاحُ الْخَيْرِ. Word for word, “morning of light”.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.khayr",
+      "opposite": "phrase.khayr",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.newlesson",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "الدَّرْسُ الْجَدِيدُ",
+      "romanised": "ad-darsu l-jadīdu",
+      "meaning": "the new lesson",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "held",
+          "label": "ad-darsu j-jadīdu",
+          "arabic": null,
+          "romanised": "ad-darsu j-jadīdu",
+          "isCorrect": false,
+          "hint": "ج is a moon letter, so you say the l."
+        },
+        {
+          "id": "right",
+          "label": "ad-darsu l-jadīdu",
+          "arabic": "الدَّرْسُ الْجَدِيدُ",
+          "romanised": "ad-darsu l-jadīdu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "al",
+          "label": "al-darsu l-jadīdu",
+          "arabic": null,
+          "romanised": "al-darsu l-jadīdu",
+          "isCorrect": false,
+          "hint": "د is a sun letter, so the first l gives way."
+        }
+      ],
+      "accepted": [
+        "ad-darsu l-jadīdu"
+      ],
+      "praise": "One sun letter, one moon letter.",
+      "why": "د blends with the l. ج does not. Yāʾ holds the i in jadīd.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.wrote",
+      "opposite": "phrase.khayr",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.both",
+      "unit": "transfer",
+      "kind": "choose",
+      "prompt": "Which word holds a consonant and a vowel?",
+      "base": null,
+      "arabic": "السَّلَامُ",
+      "romanised": "as-salāmu",
+      "meaning": "peace",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "shams",
+          "label": "الشَّمْسُ",
+          "arabic": "الشَّمْسُ",
+          "romanised": "ash-shamsu",
+          "isCorrect": false,
+          "hint": "The sh is held, but no vowel is."
+        },
+        {
+          "id": "salaam",
+          "label": "السَّلَامُ",
+          "arabic": "السَّلَامُ",
+          "romanised": "as-salāmu",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "qamar",
+          "label": "الْقَمَرُ",
+          "arabic": "الْقَمَرُ",
+          "romanised": "al-qamaru",
+          "isCorrect": false,
+          "hint": "Nothing is held in this one."
+        }
+      ],
+      "accepted": [],
+      "praise": "Held s, held ā.",
+      "why": "Look for shaddah and for a long-vowel letter in the same word.",
+      "leadIn": null,
+      "contrast": {
+        "arabic": "الشَّمْسُ",
+        "romanised": "ash-shamsu",
+        "meaning": "the sun"
+      },
+      "another": "phrase.salaam",
+      "opposite": "moon.qamar",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.wrote",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "كَتَبَ الدَّرْسَ",
+      "romanised": "kataba d-darsa",
+      "meaning": "he wrote the lesson",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "right",
+          "label": "kataba d-darsa",
+          "arabic": "كَتَبَ الدَّرْسَ",
+          "romanised": "kataba d-darsa",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "al",
+          "label": "kataba l-darsa",
+          "arabic": null,
+          "romanised": "kataba l-darsa",
+          "isCorrect": false,
+          "hint": "د is a sun letter. The l gives way and the d is held."
+        },
+        {
+          "id": "long",
+          "label": "kātaba d-darsa",
+          "arabic": null,
+          "romanised": "kātaba d-darsa",
+          "isCorrect": false,
+          "hint": "There is no alif in the first word."
+        }
+      ],
+      "accepted": [
+        "kataba d-darsa"
+      ],
+      "praise": "Three short a sounds, then a held d.",
+      "why": "Short vowels in كَتَبَ, a sun letter in الدَّرْسَ.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.taught",
+      "opposite": "phrase.newlesson",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.taught",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "دَرَّسَ الطَّالِبَ",
+      "romanised": "darrasa ṭ-ṭāliba",
+      "meaning": "he taught the student",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "single",
+          "label": "darasa ṭ-ṭāliba",
+          "arabic": null,
+          "romanised": "darasa ṭ-ṭāliba",
+          "isCorrect": false,
+          "hint": "Shaddah sits on the r, so hold it."
+        },
+        {
+          "id": "right",
+          "label": "darrasa ṭ-ṭāliba",
+          "arabic": "دَرَّسَ الطَّالِبَ",
+          "romanised": "darrasa ṭ-ṭāliba",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "al",
+          "label": "darrasa l-ṭāliba",
+          "arabic": null,
+          "romanised": "darrasa l-ṭāliba",
+          "isCorrect": false,
+          "hint": "ط is a sun letter. The l gives way."
+        }
+      ],
+      "accepted": [
+        "darrasa ṭ-ṭāliba",
+        "darrasa t-tāliba"
+      ],
+      "praise": "Held r, held ṭ, held ā.",
+      "why": "Shaddah in the verb, a sun letter after al-, and an alif holding the vowel.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.wrote",
+      "opposite": "phrase.khayr",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "phrase.understand",
+      "unit": "transfer",
+      "kind": "read",
+      "prompt": "How does this phrase read?",
+      "base": null,
+      "arabic": "هَلْ فَهِمْتَ",
+      "romanised": "hal fahimta",
+      "meaning": "did you understand?",
+      "isFragment": false,
+      "choices": [
+        {
+          "id": "right",
+          "label": "hal fahimta",
+          "arabic": "هَلْ فَهِمْتَ",
+          "romanised": "hal fahimta",
+          "isCorrect": true,
+          "hint": null
+        },
+        {
+          "id": "open",
+          "label": "hala fahimta",
+          "arabic": null,
+          "romanised": "hala fahimta",
+          "isCorrect": false,
+          "hint": "The first word ends with a circle. Stop on the l."
+        },
+        {
+          "id": "extra",
+          "label": "hal fahimata",
+          "arabic": null,
+          "romanised": "hal fahimata",
+          "isCorrect": false,
+          "hint": "The m has a circle, so no vowel follows it."
+        }
+      ],
+      "accepted": [
+        "hal fahimta"
+      ],
+      "praise": "Two clean stops: on the l and on the m.",
+      "why": "Sukūn closes هَلْ and closes the middle of فَهِمْتَ.",
+      "leadIn": null,
+      "contrast": null,
+      "another": "phrase.salaam",
+      "opposite": "phrase.wrote",
+      "audio": [],
+      "source": "Authored for Harakat. Awaiting review by a proficient Arabic reader.",
+      "review": "unreviewed"
+    }
+  ]
+}
