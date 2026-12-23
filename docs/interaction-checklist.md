@@ -23,6 +23,8 @@ One row for each pattern in section 02 of the brief.
 | Handwriting | `LetterWriter` | Traced, mark placed, unreadable, too small, undo, start over, long words in parts | Build it has the same marks as buttons. Each result is spoken | Every mark and long vowel, shaky strokes, scribbles refused, tracing, word parts | Not seen yet |
 | Dictation and voice | `RecorderView`, `ListeningView` | Empty, recording, recorded, playing, denied, failed | Text for every state | None | Not seen yet |
 | Expanded controls | Sheets and dialogs | One sheet at a time, cancel keeps data | Native | None | Not seen yet |
+| Widgets | `ReadingView` | Something due, nothing due, newcomer, lessons missing | Letter and marks are described, never the answer | Which reading, due count, change through the day | Not seen yet |
+| Reminders | `RemindersSection`, `Reminders` | Off, on, refused, example, answer from the Lock Screen | Native controls | Which days, two week limit, passed time, links checked | Not seen yet |
 | Settings | `SettingsView` | Every option listed in the brief | Native form | Preferences saved and restored | Drawn |
 | Recovery | `RootView`, `SaveProblemBanner` | Damaged file, newer file, failed save, denied microphone | Plain text with a next step | Backup, newer file refused, failed save retried | Not seen yet |
 

@@ -4,6 +4,8 @@
 
 - The app makes no network requests and has no account, ads, analytics or tracking.
 - Answers, notes and settings are in one file in the app's own storage. iPhone backups include it.
+- Reminders are off until someone turns them on. They are set on the phone, with no push server.
+- Widgets read a copy of the review dates from storage that only Harakat and its widget can open. Answers and notes are not copied.
 - Voice recordings go to a temporary folder. They are deleted when the recorder closes, and any left over are deleted at the next launch.
 - A scanned photo is read on the phone and not kept.
 - Private practice stays in memory and is never written.

@@ -38,3 +38,13 @@
 - **A stroke the app can't read is refused, not guessed.** A wrong guess would mark a right answer wrong.
 - **Each mark is written in one stroke.** Tests use strokes drawn by formulas, so the limits in `StrokeShape` may need tuning to real fingers.
 - **Words longer than four letters are written in parts,** so each letter stays big enough for a finger.
+
+## Widgets and reminders (23 December 2026)
+
+- **Reminders are local notifications, not Apple push.** Push needs a server and a network connection, and Harakat has neither. On the Lock Screen they look the same.
+- **A reminder and a widget ask, and never tell.** They show the marked letter and the question. The choices open the app with that answer given.
+- **Reminders only come on days when something is due, and stop after 14 days without opening the app.**
+- **No URL scheme is registered.** Widget links reach the app without one, so other apps can't open answers.
+- **New settings are optional values.** A required one would make older saved progress read as damaged.
+- **The widget's App Group is worked out from the app's own ID,** because xtool puts a prefix on both.
+- **No buttons that work inside the widget, no Siri and no Control Center control.** They need App Intents data that Apple's Mac tools generate.

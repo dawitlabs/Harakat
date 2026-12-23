@@ -17,3 +17,6 @@
 - **A round dot next to a letter reads as part of the letter.** Never use one as a badge. Practised readings get a short bar under them.
 - **Two callers of `AppModel.load()` at launch overwrite each other.** `RootView` is the only one that calls it.
 - **Seeing a screen from Linux:** a debug build opens any screen from `HARAKAT_SCREEN` or `HARAKAT_PAGE` (see `App/ScreenCheck.swift`), and `pymobiledevice3 developer dvt` can launch it and take the screenshot. The phone needs Developer Mode and Apple's developer disk image mounted.
+- **A widget can build with none of its code inside.** iOS starts it from its own entry point, so the linker sees nothing calling it and drops it all. `-u _main` in `Package.swift` keeps it. The signs are a widget program under 100 KB and a signing error, "Can't find free space of LoadCommands for CodeSignature".
+- **Entitlements in `xtool.yml` make even a plain build sign itself,** so a build that compiles can still fail at "Applying entitlements".
+- **Xcode's macros and App Intents tools don't run here.** A widget can open the app but can't have buttons that work in place.
