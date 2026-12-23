@@ -18,7 +18,7 @@
 | Part | Source |
 |---|---|
 | Lessons | Written for Harakat |
-| Icon | Drawn for Harakat. The source is `Artwork/icon.svg`. |
+| Icon | The letter حَ from Vazirmatn, with its stroke redrawn larger. The font licence allows logos. The source is `Artwork/icon.svg`. |
 | Fonts and symbols | Apple's system fonts and SF Symbols, used through the system and not bundled. The large Arabic letters use a bundled open typeface, described below |
 | Speech | The iPhone's own Arabic voice, off by default. Not bundled. |
 | Packages | None from outside this repository |

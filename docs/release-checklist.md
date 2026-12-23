@@ -60,7 +60,7 @@ Edit `Artwork/icon.svg`, then export:
 
 ```bash
 cd Artwork
-rsvg-convert -w 1024 -h 1024 icon.svg | magick - -background '#00695F' -alpha remove -alpha off -define png:color-type=2 AppIcon.png
+rsvg-convert -w 1024 -h 1024 icon.svg | magick - -background '#F5410F' -alpha remove -alpha off -define png:color-type=2 AppIcon.png
 ```
 
 xtool copies the PNG into the app. An App Store upload also needs an asset catalogue, which has to be compiled on a Mac.

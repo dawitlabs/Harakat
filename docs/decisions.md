@@ -19,4 +19,13 @@
 - Red-orange never means "wrong". A wrong answer slides the mark to where that answer would put it, then back, with a written correction.
 - The letters are drawn as outlines from a bundled typeface, so the mark can be coloured and moved apart from its letter. The system font can't promise that.
 - The typeface is Vazirmatn at weight 640, cut down to Arabic (45 KB). Rubik and El Messiri were rejected because they misplaced marks. All 107 readings in the lessons were checked for a clean split between letters and marks.
-- The other screens keep the old look until this one is approved. `PracticeThreadView` and its parts stay until then.
+
+## The whole app in the lesson's style (23 December 2026)
+
+- Dawit approved the lesson screen, so every screen now uses it. The old thread, answer bar and mark keyboard are gone.
+- **The coloured mark is `#F5410F` in light mode, not `#FF4A1C`.** The first one was 3.0 to 1 on the ground, right at the limit for large shapes. Small text uses the darker `#C9330A`.
+- **Counts are drawn as strokes,** the same ones that stand for a consonant in the sound strip.
+- **A wrong build stays on screen.** The correction names a mark that was placed, so clearing the letter would make it meaningless.
+- **A dragged mark floats above the finger** and snaps to the nearest letter, so the finger never covers it.
+- **The icon is حَ,** the first letter and vowel of ḥarakāt. Its stroke is drawn larger than in the typeface so it survives at 20 points.
+- **`ScreenCheck` exists only in debug builds.** It opens one screen with made-up progress in a throwaway folder, for screenshots.
