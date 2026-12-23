@@ -167,6 +167,7 @@ struct LessonWays: View {
             if session.draft.mode != .choices, !model.engine.isBuildOnly(session) {
                 way("Choices") { change(.choices) }
             }
+            if session.draft.mode != .writing, item.acceptsBuiltAnswer { way("Write it") { change(.writing) } }
             if session.draft.mode != .building, item.acceptsBuiltAnswer { way("Build it") { change(.building) } }
             if session.draft.mode == .choices, item.kind != .concept { way("Type it") { change(.typing) } }
             if let given {

@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Opens one screen with made-up progress in a throwaway folder, for screenshots. Saved progress is never read or written.
 enum ScreenCheck: String {
-    case home, lesson, item, itemAnswer, wrong, answer, build, word, type, finish, answers, compare, words, lessons, example
+    case home, lesson, item, itemAnswer, wrong, answer, build, word, write, writeLong, writeWord, type, finish, answers, compare, words, lessons, example
     case review, progress, saved, more, chart, pronunciation, lab, settings, sidebar, picker, listening
 
     static func model(catalog: Catalog) -> AppModel? {
@@ -71,7 +71,9 @@ enum ScreenCheck: String {
             model.practise([ProcessInfo.processInfo.environment["HARAKAT_ITEM"] ?? ""], title: "One question")
             if self == .itemAnswer { answerFirst(in: model) }
         case .build: model.practise(["both.s.a"], title: "Build")
-        case .word: model.practise(["double.darrasa"], title: "Build")
+        case .word, .writeWord: model.practise(["double.darrasa"], title: "Build")
+        case .write: break
+        case .writeLong: model.practise(["both.s.a"], title: "Write")
         case .type: model.updateDraft { $0.mode = .typing }
         case .finish: finishSet(in: model)
         default:
@@ -89,6 +91,7 @@ enum ScreenCheck: String {
     private func show(in model: AppModel) {
         switch self {
         case .build, .word: model.updateDraft { $0.mode = .building }
+        case .write, .writeLong, .writeWord: model.updateDraft { $0.mode = .writing }
         case .answers: model.sheet = .answers
         case .compare: model.sheet = .lens(Reading(arabic: "سَا", romanised: "sā"), Reading(arabic: "سَّ", romanised: "ssa"))
         case .words:

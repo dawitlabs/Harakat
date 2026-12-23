@@ -136,11 +136,11 @@ struct LetterLessonView: View {
 
     private func lesson(_ item: LessonItem, session: PracticeSession, isAnswered: Bool) -> some View {
         let shown = isAnswered ? asideItem ?? item : item
-        let isBuilding = !isAnswered && session.draft.mode == .building
+        let drawsOwnLetter = !isAnswered && session.draft.mode.makesMarks
         let rise: AnyTransition = reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 40))
         return VStack(spacing: 0) {
             headline(item, session: session, isAnswered: isAnswered)
-            if !isBuilding {
+            if !drawsOwnLetter {
                 letter(shown, isAnswered: isAnswered)
                     .id(shown.id)
                     .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.9)))
@@ -164,6 +164,8 @@ struct LetterLessonView: View {
                         LessonTyping(item: item) { submit(.typed($0)) }
                     case .building:
                         LetterBuilder(letterFrame: $letterFrame) { submit(.built(session.draft.editor.text)) }
+                    case .writing:
+                        LetterWriter(letterFrame: $letterFrame, item: item) { submit(.built(session.draft.editor.text)) }
                     }
                 }
                 .transition(rise)
@@ -212,7 +214,12 @@ struct LetterLessonView: View {
     }
 
     private func prompt(_ item: LessonItem, _ session: PracticeSession) -> String {
-        session.draft.mode == .building && item.kind == .read ? "Build \(item.romanised) with marks." : item.prompt
+        guard item.kind == .read else { return item.prompt }
+        return switch session.draft.mode {
+        case .building: "Build \(item.romanised) with marks."
+        case .writing: "Write \(item.romanised) by hand."
+        case .choices, .typing: item.prompt
+        }
     }
 
     private func message(_ session: PracticeSession) -> String? {

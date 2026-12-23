@@ -17,7 +17,9 @@ nonisolated struct LetterForm: Equatable {
 
 enum LetterForms {
     private static var cache: [String: LetterForm] = [:]
+    private static var sampleCache: [String: [[InkPoint]]] = [:]
     private static let size: CGFloat = 1000
+    private static let sampleGap: CGFloat = 36
 
     private static let font: CTFont = {
         guard let url = Bundle.main.url(forResource: "HarakatLetters", withExtension: "ttf"),
@@ -40,6 +42,42 @@ enum LetterForms {
         let above = bare.map { $0.base == " " ? " " : $0.applying(.fathah).applying(.shaddah).text }.joined()
         let below = bare.map { $0.base == " " ? " " : $0.applying(.kasrah).text }.joined()
         return form(above).bounds.union(form(below).bounds)
+    }
+
+    /// Points spread evenly over the ink of each letter, to tell tracing from writing next to it.
+    static func samples(_ text: String) -> [[InkPoint]] {
+        let bare = Arabic.withoutMarks(text)
+        if let known = sampleCache[bare] { return known }
+        let form = form(bare)
+        let bounds = form.letters.boundingRect
+        var made = form.clusters.map { _ in [InkPoint]() }
+        for x in stride(from: bounds.minX, through: bounds.maxX, by: sampleGap) {
+            guard let index = nearestCluster(to: x, in: form) else { continue }
+            for y in stride(from: bounds.minY, through: bounds.maxY, by: sampleGap) where form.letters.contains(CGPoint(x: x, y: y)) {
+                made[index].append(InkPoint(x, y))
+            }
+        }
+        sampleCache[bare] = made
+        return made
+    }
+
+    static func points(along path: Path) -> [CGPoint] {
+        var points: [CGPoint] = []
+        path.forEach { element in
+            switch element {
+            case .move(let to), .line(let to), .quadCurve(let to, _), .curve(let to, _, _): points.append(to)
+            case .closeSubpath: break
+            }
+        }
+        return points
+    }
+
+    private static func nearestCluster(to x: CGFloat, in form: LetterForm) -> Int? {
+        form.clusters.indices.min { distance(from: x, to: form.clusters[$0]) < distance(from: x, to: form.clusters[$1]) }
+    }
+
+    private static func distance(from x: CGFloat, to span: ClosedRange<CGFloat>) -> CGFloat {
+        max(span.lowerBound - x, x - span.upperBound, 0)
     }
 
     private struct PlacedGlyph {

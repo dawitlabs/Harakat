@@ -55,6 +55,10 @@ struct PlusTray: View {
         NavigationStack {
             List {
                 if canBuild {
+                    row("Write by hand", "hand.draw") {
+                        dismiss()
+                        model.updateDraft { $0.mode = .writing }
+                    }
                     row("Build with marks", "character.cursor.ibeam") {
                         dismiss()
                         model.updateDraft { $0.mode = .building }
